@@ -1,0 +1,23 @@
+{
+  "title": "Arithmetic easiness IX: Raney periods and Catalan permutations",
+  "description": "We classify Catalan quotient permutations modulo prime powers and determine their cycle counts. For Raney numbers we characterize p-integral digit quotients and compute joint block periods. This release includes the 38-page preprint, LaTeX source, programs and reference outputs.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Pineda Montoya, Santiago"
+    }
+  ],
+  "keywords": [
+    "Raney number",
+    "Catalan number",
+    "main character",
+    "factorial ratio",
+    "p-adic interpolation"
+  ]
+}
