@@ -1,0 +1,7 @@
+Prime, depth, precision, shell-length pairs: 3 1 5 5
+Prime, depth, precision, shell-length pairs: 3 4 6 6
+Prime, depth, precision, shell-length pairs: 5 1 4 4
+Prime, depth, precision, shell-length pairs: 7 2 3 3
+Prime, depth, precision, shell-length pairs: 47 1 3 3
+Catalan residues checked: 105763
+Auxiliary isometries checked: 15

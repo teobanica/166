@@ -1,0 +1,3 @@
+multinomial mixed sign checks 3100
+oblique period grid points and translations 9379
+order-one resampling checks 400

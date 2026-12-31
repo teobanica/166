@@ -1,0 +1,11 @@
+MATCH digit2_check
+MATCH digits5
+MATCH fuss_check
+MATCH period3
+MATCH periodfourier7
+MATCH catalan
+MATCH catalan_offsets
+MATCH returns
+MATCH shells
+MATCH offset_sieve
+PASS on 10 programs.

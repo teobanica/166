@@ -1,0 +1,60 @@
+{
+  "receipts": [
+    {
+      "backend": "cuda",
+      "version": "2.0.0",
+      "command": "quotient",
+      "method": "wheel",
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "lo": 3,
+      "hi": 5000000,
+      "batches": 1,
+      "bucket_batches": 0,
+      "extension": "stream-1",
+      "profile_applied": false,
+      "test_batches": 0,
+      "aux_limit": 0,
+      "compute_ms": 3282.8139,
+      "verified": false,
+      "fallback": false,
+      "arguments": [
+        "2",
+        "0"
+      ]
+    },
+    {
+      "backend": "cuda",
+      "version": "2.0.0",
+      "command": "filter",
+      "method": "wheel",
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "lo": 3,
+      "hi": 5000000,
+      "batches": 1,
+      "bucket_batches": 0,
+      "extension": "stream-1",
+      "profile_applied": false,
+      "test_batches": 0,
+      "aux_limit": 0,
+      "compute_ms": 5.2616,
+      "verified": false,
+      "fallback": false,
+      "arguments": [
+        "2",
+        "0"
+      ]
+    }
+  ],
+  "count": 348512,
+  "total": 419178360660,
+  "zero": [
+    1093,
+    3511
+  ],
+  "minus_three": [
+    47,
+    27967,
+    46477
+  ],
+  "filter_count": 2
+}

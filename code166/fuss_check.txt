@@ -1,0 +1,8 @@
+Raney classification, p = 3, 5, 7, 11, 13, 1 <= m <= 80: 16600 triples
+p e d s period terms_checked
+3 1 2 3 27 486
+3 2 2 2 27 486
+3 3 1 2 81 486
+5 1 2 2 25 1250
+5 2 1 2 125 1250
+7 1 1 2 49 686

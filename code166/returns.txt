@@ -1,0 +1,8 @@
+depth 2 counts of types 2, 3, 4: 3 0 0
+depth 3 counts of types 2, 3, 4: 3 3 0
+depth 4 counts of types 2, 3, 4: 9 3 3
+depth 5 counts of types 2, 3, 4: 27 9 6
+depth 6 counts of types 2, 3, 4: 81 27 15
+Exceptional cycle multisets checked: 189
+Last-coordinate shell laws checked: 9
+Independent exact Catalan comparisons: 2207

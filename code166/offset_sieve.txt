@@ -1,0 +1,10 @@
+Odd primes, residue sum: 348512 419178360660
+Zero: [1093, 3511]
+Minus three: [47, 27967, 46477]
+Prime, depth, second residue: 47 1 45
+Prime, depth, second residue: 27967 1 148
+Prime, depth, second residue: 46477 1 43848
+Prime, depth, second residue: 1093 2 490
+Prime, depth, second residue: 1093 3 487
+Prime, depth, second residue: 3511 2 54
+Prime, depth, second residue: 3511 3 51

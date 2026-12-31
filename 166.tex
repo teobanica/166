@@ -1,0 +1,1317 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[titles]{tocloft}
+\setlength{\cftsecnumwidth}{2em}
+\renewcommand{\arraystretch}{1.15}
+\postdisplaypenalty=10000
+\predisplaypenalty=10000
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,fit,shapes.geometric}
+\usepackage{hyperref}
+
+\definecolor{citeblue}{RGB}{0,62,168}
+\definecolor{linkred}{RGB}{168,24,36}
+\definecolor{urlgreen}{RGB}{0,104,74}
+\hypersetup{
+    colorlinks=true,
+    citecolor=citeblue,
+    linkcolor=black,
+    urlcolor=urlgreen,
+    bookmarksnumbered=true,
+    pdflang=en,
+    pdftitle={Arithmetic easiness IX: Raney periods and Catalan permutations},
+    pdfauthor={T. Banica and S. Pineda Montoya}
+}
+
+\newtheorem{introtheorem}{Theorem}
+\renewcommand{\theintrotheorem}{\Alph{introtheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\flushbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\ifdefined\pdfinfoomitdate
+    \pdfinfoomitdate=1
+    \pdfsuppressptexinfo=15
+    \pdftrailerid{}
+\fi
+
+\title{Arithmetic easiness\\IX: Raney periods and Catalan permutations}
+\author{T. Banica and S. Pineda Montoya}
+\date{}
+
+\linespread{1.014}
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The Catalan moments $C_k$ of $S_N^+$ for $N\ge4$ have no eventual period modulo any prime $p$. Yet certain quotients $C_{p^d k+c}/(C_c C_k)$ permute the residues modulo every power of $p$. We classify these permutations and study their cycles. For the Raney numbers we determine when the normalized quotients are $p$-integral and compute their joint period. For twisted factorial sums we show that a single ray detects the least order of a compact moment realization.
+\end{abstract}
+
+\begin{figure}[!b]
+\footnotesize
+\raggedright
+\rule{.28\textwidth}{.4pt}\par
+\vspace{2pt}
+\textit{2020 Mathematics Subject Classification.} 11B65 (11B50, 11S80, 46L54).\\
+\textit{Key words.} Raney number, Catalan number, main character, factorial ratio, $p$-adic interpolation.
+\end{figure}
+
+\begingroup
+\color{linkred}
+\hypersetup{linkcolor=linkred}
+\setlength{\cftbeforesecskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\tableofcontents
+\endgroup
+
+\setlength{\parskip}{2pt plus 2pt minus .4pt}
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Take the main character $\chi=\sum_i u_{ii}$ of $S_N^+$, with $N\ge4$. Its law with respect to the Haar functional $h$ is the free Poisson law $\pi_1$. Thus $h(\chi^k)=C_k$ is the number of noncrossing partitions of $k$ points. For $O_N^+$ with $N\ge2$ the law is the semicircle law $\gamma_1$, and the same $C_k$ counts the noncrossing pairings of $2k$ points. What happens to these integers modulo a prime $p$?
+
+With all partitions we get the Bell numbers, whose congruences were studied in particular by Touchard and Barsky \cite{bar,tou}. The analogous question for the Catalan numbers was raised in \cite{OB}. Here there is a surprise. No tail of the sequence is periodic modulo $p$, but we can see periods by appending digits in base $p$.
+
+Indeed, write $C_k=\binom{2k}{k}/(k+1)$ and compare $C_k$ with $C_{pk}$. At $p=3$ the values of $C_{3k}/C_k$ for $k=0,\ldots,8$, reduced modulo $9$ after division, are
+$$1,\ 5,\ 3,\ 4,\ 8,\ 6,\ 7,\ 2,\ 0$$
+Every residue occurs once. Starting at $0$ and iterating the map, we visit all $9$ residues before returning to $0$. We first ask when the division makes sense for the more general Raney numbers.
+
+Fix $m\ge1$, put $D=m+1$, and take $l\ge1$. We study
+$$R_n=R_n(D,l)=\frac{l}{Dn+l}\binom{Dn+l}{n}, \qquad A_n=R_n(D,1)=\frac{1}{mn+1}\binom{Dn}{n}$$
+For $l\le D$ these are the integer-parameter moments in the family studied by M{\l}otkowski \cite{Ml}. The case $m=l=1$ gives the Catalan moments of the free Poisson law $\pi_1$. More generally $A_n$ is a Fuss-Catalan number. The parameters $m$ and $l$ remain fixed when a subscript changes. For $l>D$ we study the same integers without a positivity assumption on their moment law.
+
+We consider all positive integral Raney shifts. For every prime $p$, no tail of $R_n$ is periodic modulo $p$. We give an explicit bound on how far one must look to disprove a proposed period. Our positive results concern the normalized blocks
+$$B_{d,c}(k)=\frac{R_{p^d k+c}}{R_k}, \qquad d\ge1,\quad 0\le c<p^d,\quad k\in\mathbb Z_{\ge0}$$
+All divisions are in characteristic $0$ before reduction, including when $R_k$ is divisible by $p$. Our first question for fixed $D,l$ is when the functions
+$$Q_r(k)=\frac{R_{pk+r}}{R_k},\qquad 0\le r<p$$
+extend to restricted series. For each prime $p$ put $\mathcal A=\mathbf Z_p\langle x\rangle$ and $\mathcal T=\mathbb Q_p\langle x\rangle$. These consist of power series with coefficients in the indicated ring tending to zero. The Gauss norm is the supremum of the absolute values of the coefficients, with $|p|_p=p^{-1}$. Interpolation in $\mathcal A$ is stronger than having integral values on $\mathbf Z_p$.
+
+{\samepage
+\begin{introtheorem}
+Let $p$ be any prime and $l$ any positive integer. Set $\varepsilon=(-1)^m$ for $p=2$, $\varepsilon=1$ otherwise. The following conditions are equivalent.
+\begin{enumerate}
+\item All the one-digit quotients are bounded in $\mathbb Q_p$.
+\item All $\varepsilon^k Q_r(k)$ extend to $\mathcal T$.
+\item The parameters satisfy one of the conditions
+$$
+\begin{aligned}
+l=1:\quad &m\in\{1,2\}\ \text{or}\ m=p^e,\\
+2\le l\le D:\quad &D=p^e,\quad l\ge D-2,\\
+l>D:\quad &D=p^e,\quad l<(D-1)([(l-1)/D]+1)
+\end{aligned}
+$$
+with $e$ a positive integer whenever a power of $p$ occurs.
+\end{enumerate}
+The signed quotients all extend to $\mathcal A$ exactly when $l=1$ and $m\in\{1,2,p\}$, or $l\ge2$, $D=p$ and $l\in\{p-2,p-1\}$. The corresponding classifications for the original quotients in $\mathcal T$ and $\mathcal A$ require in addition $\varepsilon=1$.
+\end{introtheorem}
+\par}
+
+A bounded quotient can take nonintegral values. We now ask that all the quotients take values in $\mathbf Z_p$, so that we can reduce them at every precision.
+
+{\samepage
+\begin{introtheorem}\label{fuss:period}
+All $Q_r$ have $p$-integral values precisely in the following families. The last column specifies the integer $b$.
+$$
+\begin{array}{|c|c|c|}\hline
+l=1 & m=p^e,\ e\ge1 & b=e-1\\
+l=1 & m=1,2 & b=0\\
+l=D-1 & D=p^e,\ e\ge1 & b=e-1\\
+l=D-2\ge1 & D=p & b=0\\ \hline
+\end{array}
+$$
+Overlaps have the same $b$. For every $d,s\ge1$ in these families the vector of integral values $(B_{d,c}(k))_{0\le c<p^d}$ has least period
+$$p^{s+b}\quad\text{modulo }p^s$$
+For $d=1$, in the first family each $r>0$ has this period, and in the third each $r<p-1$ does.
+\end{introtheorem}
+\par}
+
+The period in Theorem~\ref{fuss:period} is independent of the number of digits in the block. For example, at $p=3$, $m=9$, $l=1$ the quotient $Q_1$ has Gauss norm $3$ and least period $9$ modulo $3$. At $p=3$, $m=8$, $l=9$, the quotient $Q_0$ has a restricted interpolant, yet $Q_0(1)=R_3(9,9)/R_1(9,9)=1785/9$ has valuation $-1$. These $2$ examples separate the $3$ notions of integrality and boundedness.
+
+{\samepage
+\begin{introtheorem}[General periods]
+For a product $Y_n=\prod_i((a_i n+b_i)!)^{e_i}$ with $a_i\ge1$, $b_i\ge0$, $e_i\in\mathbb Z$ and $\sum_i e_i a_i=0$, and any bounded block $A(k)=Y_{p^d k+c}/Y_k$, one can determine by finite rational tests whether $A$ is constant. Otherwise there are computable integers $L,s_0$ such that
+$$per_{p^s}(A)=p^{s-L}\quad (s\ge s_0)$$
+The smaller periods are also computable by a finite cyclic test.
+\end{introtheorem}
+\par}
+
+The slope in $s$ is universal. The offset $L$ measures the least valuation of the derivative of the restricted interpolant, after correcting a possible sign at $p=2$.
+
+We also determine how shifts in several coordinates can compensate for one another. For a finite family of arrays $A_\nu$ on $\mathbb Z_{\ge0}^r$ extending continuously to $\mathbf Z_p^r$, let $H_s$ denote the subgroup of translations there preserving all values modulo $p^s$.
+
+{\samepage
+\begin{introtheorem}
+Let $A_\nu$ be any finite family of bounded blocks $Y(Pk+c)/Y(k)$ of balanced shifted factorial products with nonzero integral row vectors $a_i$ with entries $\ge0$, $\sum e_i a_i=0$, shifts $b_i\ge0$, $P=p^d$ and $0\le c_j<P$. Then the continuous extensions exist. There are a computable rank $d_*$, integers $L_i$, a fixed unimodular $p$-adic change of coordinates and an effective threshold such that in these coordinates for every $s$ above the threshold,
+$$H_s=\prod_{i=1}^{d_*}p^{s-L_i}\mathbf Z_p \times\mathbf Z_p^{r-d_*}$$
+For each bounded block at $2$, restricted interpolation on the whole polydisc after multiplication by nonzero parity-class constants is possible if and only if
+$$\sum_i e_i a_{ij}a_{il}=0\ (2)$$
+for each pair of indices $j<l$.
+\end{introtheorem}
+\par}
+
+The last condition involves only pairs of distinct coordinates. If it fails, one can still use the Gauss estimates on the individual residue classes to determine all periods.
+
+A period of a vector need not be the period of any particular coordinate. In the Catalan case one coordinate may even determine the input at every precision. Write $C_k=R_k(2,1)$. For $P=p^d$ and $0\le c<P$ put
+$$f_c(k)=\frac{C_{Pk+c}}{C_c C_k}$$
+We record the simplest dynamical consequence. Here a cycle means an orbit under repeated application of the same map.
+
+{\samepage
+\begin{introtheorem}
+For every depth $d\ge1$ the map $f_0$ induces one cycle modulo every power of an odd prime $p$. At $p=2$ it induces one cycle modulo $2$ and $4$, then $2$ cycles of equal size modulo $2^s$ for $s\ge3$. The same dyadic conclusion holds for every $c<P-1$. For $p\ge5$ the coordinates with one cycle at every precision are exactly those with $2c<P$.
+\end{introtheorem}
+\par}
+
+At $p=3$ and $d\ge2$ the condition $2c<P$ must be strengthened to $c\le3^{d-1}-2$. For example, with $p=3$ and $d=2$, the $6$ offsets $0,1,2,3,4,8$ give permutations. Modulo $9$ the first $2$ give a single cycle and the next $3$ give $3$ cycles of length $3$. The last has a fixed point even modulo $3$. Only $0$ and $1$ give one cycle at every precision.
+
+The remaining permutations at $3$ have different dynamics. The first offsets with a unique periodic orbit of length $3$ occur at depth $4$, for $c=38,39,40$. For the last coordinate at every odd prime we determine return times and count the cycles by a polynomial recursion. The joint generating function is rational, even when the first displacement vanishes to extra precision. A simpler formula using the fixed point multiplier, together with the return time calculation, covers all depths at all odd primes through $5000000$.
+
+The moment criterion of \cite{series6} for a single factorial term extends to rationally weighted sums with exponential factors. Even in the presence of twists, one ray chosen with the coefficients in mind detects the least possible order.
+
+The paper is organized as follows. Sections 1 and 2 give the character interpretation and the obstruction to periodicity. Sections 3-6 treat factorial ratios, digits and periods. Sections 7 and 8 study the individual Catalan coordinates. Sections 9 and 10 give the general translation laws in one and several variables. Section 11 returns to the compact moment problem, and Section 12 describes the computational checks.
+
+\medskip
+\noindent\textit{Acknowledgments.} OpenAI ChatGPT and Codex assisted with the mathematical exploration, the proofs, the computer programs and the preparation of the manuscript. Anthropic Claude helped with the reports, sometimes leading to new theorems. We are very grateful to both.
+
+\section{Character moments and digits}
+
+Let $F$ be a field of characteristic $0$. For $O_N^+$ with fundamental matrix $u=(u_{ij})$ and main character $\chi_u=\sum_i u_{ii}$, we have
+$$F(PO_N^+)=\langle u_{ij}u_{kl}\mid 1\le i,j,k,l\le N\rangle\subset F(O_N^+)$$
+The advantage of passing to $PO_N^+$ is that its action on $M_N(F)$ has a character which survives descent, even when the matrix $u$ itself does not.
+
+We use the classification of the forms of $PO_N^+$ in \cite{series1} and of $S_N^+$ in \cite{series2}. We replace $M_N(F)$ by a central simple algebra $A$ of degree $N$ in the first case and $F^N$ by an \'etale algebra $A$ of degree $N$ in the second. Put $G=G^+(A)$ and $B=F(G)$. The group $G$ preserves the normalized regular trace $tr(a)=Tr(L_a)/\dim_F A$, where $L_a(x)=ax$. Write $h$ for the normalized Haar functional on $B$.
+
+{\samepage
+\begin{proposition}
+Let $A$ be central simple of degree $N\ge2$ over $F$. For the main character $\chi$ of the action of $G=G^+(A)$ on $A$ we have
+$$m_k=h(\chi^k)=C_k=\frac{1}{k+1}\binom{2k}{k}$$
+for all $k\ge0$. The same formula holds for the main character of $G=G^+(A)$ when $A$ is an \'etale $F$-algebra of degree $N\ge4$.
+\end{proposition}
+\par}
+
+\begin{proof}
+Over a splitting field we have $A=M_N$ and the coaction is given by $\alpha(x)=u(x\otimes1)u^t$. It descends by the covariance formula in \cite{series1}. The character after splitting is
+$$\chi=\sum_{i,j}u_{ii}u_{jj}=\chi_u^2$$
+By uniqueness, the Haar functional on the even part is the restriction of the Haar functional on the full algebra. Thus $h(\chi^k)=h(\chi_u^{2k})=\#NC_2(2k)$, counting noncrossing pairings. For $S_N^+$ we get $\#NC(k)$, counting all noncrossing partitions, by the same moment calculation in \cite{OB}. Both counts give $C_k$.
+\end{proof}
+
+We study the integer sequence so obtained by interpreting a change of index $k\to pk+r$ as appending a digit in base $p$. We use integer parameters $m\ge1$, $D=m+1$ and $l\ge1$. Our conventions are
+$$R_n=\frac{l(Dn+l-1)!}{n!(mn+l)!},\quad A_n=R_n(D,1),\quad Q_r(k)=R_{pk+r}/R_k,\quad B_{d,c}(k)=R_{p^d k+c}/R_k$$
+Here $R_n=R_n(D,l)$, $d\ge1$, $0\le r<p$ and $0\le c<p^d$. For congruences of rational values modulo $p^s$, the difference must have valuation at least $s$, with $v_p(p)=1$. Set $\mathcal T=\mathbb Q_p\langle x\rangle$ and $\mathcal A=\mathbf Z_p\langle x\rangle$. In these rings the coefficients tend to zero. The Gauss norm is their largest absolute value.
+
+Rowland and Yassawi \cite{RY} study automatic congruences for algebraic series. For $D=p^a$ with $a\ge1$, Krattenthaler and M\"uller \cite{KM} treat $A_n$ modulo arbitrary powers of $p$, with explicit formulas modulo $p^2$ at $D=p$. For the Catalan numbers, Chen and Jiang \cite{CJ} determine when the residues of $C_{p^n-a}$ stabilize for $0\le a<p$. Lengyel \cite{Len} studies the valuations of differences
+$$C_{ap^{n+1}+b}-C_{ap^n+b}$$
+for $p\nmid a$. Here we fix the low digits and vary the remaining index in the quotient $B_{d,c}(k)$. Division by $R_k$ can require arbitrarily many extra digits of precision.
+
+We use the separation of unit factors from possible poles in \cite{digit}. Related digit multipliers occur in the study of total-degree truncations in \cite{quad}. The shifts $l-1$ and $l$ in the factorials can both create and cancel poles. We include the calculation for the zero digit, with no hypothesis on a Hasse polynomial. See Dwork \cite{Dwork} for formal hypergeometric congruences and Costa, Kedlaya and Roe \cite{CKR} for expansions of Morita's gamma function at odd primes.
+
+By \cite{GL}, a bounded measure on $\mathbf Z_p$ with D-finite moment series has finite support. Its moment series is therefore rational. This applies in particular to algebraic series, which are D-finite in characteristic $0$.
+
+\section{Nonperiodicity of the moments}
+
+The obstruction already appears in the generating function of the Fuss-Catalan numbers. It persists for any polynomial in this series whose reduction is nonconstant.
+
+{\samepage
+\begin{proposition}\label{fuss:allraw}
+For any prime $p$, let $F=1+zF^D$ with constant term $1$. If $J\in\mathbb Z[t]$ has nonconstant reduction of degree $l$ and $a_n=[z^n]J(F)$, then for every $N\ge0$, $T\ge1$ there exists
+$$N\le n\le D\max(T,N+T-1)+l-T,\qquad a_{n+T}\ne a_n\ (p)$$
+In particular none of the sequences $R_n(D,l)$ with $l\ge1$ has an eventual period modulo $p$. For $J=t$ and $N=0$ the upper endpoint improves to $(D-1)T$.
+\end{proposition}
+\par}
+
+\begin{proof}
+The coefficients of $F$ are integral by recursion. Lagrange inversion for $F-1=z(1+(F-1))^D$ gives $[z^n]F^l=R_n$, including $n=0$ directly. Work modulo $p$. Put $M=N+T$, $H=\max(T,M-1)$, $Q=1-z^T$. Let $P$ be the truncation of $QJ(F)$ in degrees below $M$. A period through the indicated interval would force $QJ(F)-P$ to vanish through degree $DH+l$. Substitute $z=(t-1)/t^D$ near $t=1$. Then $F=t$ by uniqueness, and after multiplication by $t^{DH}$ we have a polynomial of degree exactly $DH+l$ with nonzero leading coefficient coming from $J(t)$. It cannot vanish to higher order at $1$.
+
+For $J=t$ and $N=0$ we have $\deg P<T$. Suppose that $QF-P$ vanishes through degree $DT$. Substitution in the equation for $F$ shows that
+$$PQ^{D-1}-Q^D-zP^D=0\ (z^{DT+1})$$
+The polynomial on the left has degree at most $DT$, hence vanishes identically. Uniqueness gives $F=P/Q$, contradicting the first part since this would give an eventual period.
+\end{proof}
+
+Both endpoints can be attained. Take $J=t$, $D=2$, $p=3$ and $T=1$. We have
+$$(C_0,C_1,C_2,C_3,C_4,C_5)=(1,1,2,5,14,42)=(1,1,2,2,2,0)\ (3)$$
+Starting at $N=0$ the first failure is at $n=1$. Starting at $N=2$ it is at $n=4$.
+
+The reduction to the unit ball in \cite{series7} forces eventual periodicity at each precision for integral moments of any compact finite-order functional. Proposition~\ref{fuss:allraw} gives a finite witness against each proposed pair $(N,T)$. This includes the obstruction for bounded measures on the ring of integers of any finite extension of $\mathbb Q_p$. The Bell numbers are periodic modulo $p$, so the Bell number problem in \cite{OB} needs a different test.
+
+At $D=2$ and $l=1$ the result rules out every eventual period of $C_k$ modulo $3$. Yet $C_{3k}/C_k$ has least period $9$ modulo $9$. We divide in $\mathbb Q$ before reducing. For instance $C_5=42$ is divisible by $3$, so the residue of $C_{15}/C_5$ modulo $9$ cannot be obtained by inverting $C_5$ modulo $9$.
+
+\section{Balanced factorial ratios}
+\label{dig:ratios}
+Let $a_i\ge1$, $b_i\ge0$, $e_i\in\mathbb Z$ be finitely many integral data with $\sum_i e_i a_i=0$. Put
+$$Y_n=\prod_i ((a_i n+b_i)!)^{e_i},\qquad G_n=\prod_i ((a_i n)!)^{e_i}$$
+Write $\eta=1$ for odd $p$ and $\eta=(-1)^{\sum_i e_i\binom{a_i}{2}}$ for $p=2$.
+
+The factorial quotient has a classical interpretation. With Morita's function \cite{Morita} given by $\Gamma_p(n+1)=(-1)^{n+1}\prod_{1\le j\le n,\,p\nmid j}j$, balance gives
+$$\frac{G_{pk}}{G_k}=\prod_i\left(\frac{\Gamma_p(1+pa_i k)}{\Gamma_p(1)}\right)^{e_i}$$
+for $k\ge0$. We prove the coefficient bound directly, keeping track of the sign needed for the iteration at $2$.
+
+{\samepage
+\begin{lemma}\label{fuss:unit}
+The values $\eta^k G_{pk}/G_k$ extend to a unit of $1+p\mathcal A$, in $1+4\mathcal A$ at $p=2$.
+\end{lemma}
+\par}
+
+\begin{proof}
+Remove multiples of $p$ in each factorial. The powers of $p$ and $(p-1)!$ cancel by balance. Put $S_j=\sum_{i=1}^{p-1}i^{-j}$, $P_j(y)=\sum_{0\le h<y}h^j$ for integers $y\ge0$. The logarithm of the remaining factors $1+ph/i$ gives
+$$L(x)=\sum_{j\ge1}\frac{(-1)^{j-1}p^jS_j}{j}\sum_i e_i P_j(a_ix)$$
+Expanding powers in falling factorials with integer coefficients and summing a falling factorial of degree $t$ by taking the next one divided by $t+1$ shows that $P_j$ has coefficient valuations at least $-[\log_p(j+1)]$. Each summand has valuation at least $j-v_p(j)-[\log_p(j+1)]$, tending to infinity. For odd $p$ this bound is at least $1$ by direct inspection for $j=1,2$ and the bounds $v_p(j)\le j/3$, $[\log_p(j+1)]\le(j+1)/3$ for $j\ge3$.
+
+For $p=2$ every coefficient sum of positive degree $t$ gains a factor of $2$ because $\sum_i e_i a_i^t=\sum_i e_i a_i=0\ (2)$. The previous bound before this gain is at least $1$ for $j=3$ and $j\ge5$, since for $j\ge5$ both subtracted terms are at most $(j-1)/2$. Combine the first $2$ polynomials as $2(P_1-P_2)(y)=2y(y-1)(2-y)/3$. The fourth one is $-4P_4(y)=-4(6y^5-15y^4+10y^3-y)/30$. Both have coefficients in $2\mathbf Z_2$ before the gain. Hence $L\in4\mathcal A$.
+
+Thus $\exp L$ converges in the asserted algebra. At odd primes it gives the quotient directly. At $2$ the logarithm forgets the sign modulo $4$, and $\prod_{h=0}^{a_i k-1}(1+2h)=(-1)^{\binom{a_i k}{2}}\ (4)$. By $\binom{a_i k}{2}=k\binom{a_i}{2}+a_i^2\binom{k}{2}$ and balance, the missing sign is exactly $\eta^k$.
+\end{proof}
+
+Iterating the unit calculation leaves only the linear factors contributed by the shifts. Their cancellations determine boundedness.
+
+{\samepage
+\begin{theorem}[Block criterion]\label{fuss:block}
+For $P=p^d$, $d\ge1$, $0\le c<P$, form the rational function
+$$V(x)=\prod_i\left( \frac{\prod_{j=1}^{a_ic+b_i}(a_i P x+j)} {\prod_{j=1}^{b_i}(a_i x+j)}\right)^{e_i}$$
+The values $Y_{Pk+c}/Y_k$ are bounded exactly when $V$ has no remaining pole in $\mathbf Z_p$. This is equivalent to restricted interpolation after multiplying by $\eta^k$. Its Gauss norm then equals $p^{-\beta}$, where
+$$\beta=\sum_i e_i\left( \sum_{j=1}^{a_ic+b_i}\min\{d+v_p(a_i),v_p(j)\} -\sum_{j=1}^{b_i}\min\{v_p(a_i),v_p(j)\}\right)$$
+Unsigned interpolation requires additionally $\eta=1$.
+\end{theorem}
+\par}
+
+\begin{proof}
+The quotient is $V(k)G_{Pk}/G_k$. Apply Lemma~\ref{fuss:unit} successively at $p^j k$, $0\le j<d$. Their signs multiply to $\eta^k$. Every finite pole is rational. A remaining pole on the disc can be approached by integers $\ge0$, forcing unbounded values. Otherwise each uncanceled denominator is a scalar times a unit with constant reduction, by the geometric series. The Gauss norm is multiplicative by reduction of normalized series in $\mathbb F_p[x]$. This proves the formula including cancellations. A nonzero restricted series cannot vanish at all $p^j$ since its lowest nonzero term dominates there for large $j$. This also proves uniqueness. When $\eta=-1$, a putative unsigned interpolation must agree with the signed one at all $2^j$, $j\ge1$, yet their values are opposite at $1$.
+\end{proof}
+
+\section{A single Raney digit}
+
+For $a\ge1$ and $t\ge0$ define
+$$H_a(t)=\prod_{j=1}^t(ax+j),\qquad h_a(t)=\sum_{j=1}^t\min\{v_p(a),v_p(j)\}$$
+An empty product is $1$ and an empty sum $0$. For a digit $r$ put
+$$u=\left[\frac{Dr+l-1}{p}\right],\qquad v=\left[\frac{mr+l}{p}\right]$$
+Put $\varepsilon=1$ for odd $p$ and $\varepsilon=(-1)^m$ at $p=2$. We use the signed quotient $\widetilde Q_r(k)=\varepsilon^k Q_r(k)$. In the binomial case $G_k=\binom{Dk}{k}$ the sign of Lemma~\ref{fuss:unit} is $\varepsilon$ by $\binom D2-\binom m2=m$.
+
+{\samepage
+\begin{theorem}\label{fuss:single}
+The digit $\widetilde Q_r$ extends to $\mathcal T$ precisely when both tests hold.
+\begin{enumerate}
+\item Each $u<i\le l-1$ divisible by $p^{v_p(D)}$ has $i=Dz$ with $v<mz\le l$ for an integer $z$.
+\item Each $l<j\le v$ divisible by $p^{v_p(m)}$ has $j=mz$ with $l-1<Dz\le u$ for an integer $z$.
+\end{enumerate}
+When either test fails the values are unbounded. Otherwise the extension is unique and has norm $p^{-b_r}$, where
+$$b_r=u-v+h_D(u)-h_D(l-1)+h_m(l)-h_m(v)$$
+with the valuation sums defined above.
+\end{theorem}
+\par}
+
+\begin{proof}
+Use $R_n=l(Dn+l-1)!/(n!(mn+l)!)$. Extract $G_{pk}/G_k$ and separate multiples of $p$ in the remaining short products. Lemma~\ref{fuss:unit} gives
+$$\widetilde Q_r(x)=U_r(x)\,p^{u-v} \frac{H_D(u)}{H_D(l-1)} \frac{H_m(l)}{H_m(v)}$$
+Here $U_r$ is the unit in that lemma multiplied by
+$$
+\frac{\displaystyle\prod_{\substack{1\le i\le Dr+l-1\\p\nmid i}}(Dpx+i)}
+{\displaystyle\prod_{i=1}^r(px+i)
+\prod_{\substack{1\le j\le mr+l\\p\nmid j}}(mpx+j)}
+$$
+It has nonzero constant reduction. After cancellation within each ratio, a factor $Dx+i$ can cancel against $mx+j$ exactly when $i=Dz$, $j=mz$, since $\gcd(D,m)=1$. The root $-i/D$ is on the disc precisely when $p^{v_p(D)}\mid i$, and likewise for $-j/m$. Theorem~\ref{fuss:block} now gives both the tests and the norm.
+\end{proof}
+
+A pole can escape a short numerical test. Take $p=D=7$, $m=6$, $l=4$. Then $u=r$ and $v=r$ for $r\le4$, with $v=r-1$ otherwise. All $Q_r$ for $r\le5$ are integral since $v\le4$ and each $7k+i$ with $1\le i\le3$ is a unit. At $r=6$ we get
+$$Q_6(k)=7U_6(k)\frac{(7k+4)(7k+5)(7k+6)}{6k+5}$$
+so $v_7(Q_6(k))=1-v_7(6k+5)$. This is negative precisely for $k=40\ (49)$. The first failure is $v_7(R_{286}/R_{40})=-1$.
+
+The test in \texttt{digit2\_check.py} compares the factor cancellations with exact rational roots and direct valuations, including shifts $l>D$.
+
+\section{Classification for all digits}
+
+It remains to impose both tests of Theorem~\ref{fuss:single} at once for every $r$. The extreme digits already settle most cases.
+
+{\samepage
+\begin{theorem}\label{fuss:classbody}
+Put $h=[(l-1)/D]$. All the $Q_r$ are bounded, or equivalently all the $\widetilde Q_r$ extend to $\mathcal T$, precisely in the following cases. If $l=1$ we need $m\in\{1,2\}$ or $m=p^e$. If $l\ge2$ we need $D=p^e$ and
+$$l\ge D-2\quad\text{for }l\le D,\qquad l<(D-1)(h+1)\quad\text{for }l>D$$
+with $e\ge1$ throughout. All signed extensions belong to $\mathcal A$ exactly for $l=1$, $m\in\{1,2,p\}$ or for $l\ge2$, $D=p$, $l\in\{p-2,p-1\}$. Unsigned interpolation in either ring also requires $\varepsilon=1$.
+\end{theorem}
+\par}
+
+\begin{proof}
+If $l\le D$ then $0\le u,v\le m$ and $l-1\le m$, so no cancellation across ratios occurs. By monotonicity the first test is most restrictive at digit zero and the second at $p-1$.
+
+\smallskip
+\noindent\emph{The case $l=1$.} The first test is empty. If $p\nmid m$, the second test says $[(m(p-1)+1)/p]\le1$, equivalent to $m\le2$. For $r=0$ one has $u=v=0$, and for $r\ge1$ one has $u\ge v$. The norm formula gives $b_r\ge0$ because $h_m$ is zero. If $m=p^e a$, $e\ge1$, $p\nmid a$, the second test at $p-1$ says $p^{e-1}a(p-1)<p^e$, or $a=1$. In this case $u=v=p^{e-1}r$, $h_D=0$, and $h_m(v)=v_p(v!)$. Thus
+$$\|\widetilde Q_r\|=p^{v_p((p^{e-1}r)!)}$$
+This is at most $1$ for all digits exactly when $e=1$.
+
+\smallskip
+\noindent\emph{Necessity of $D=p^e$ when $l\ge2$.} Put $L=l-1$ and $t=p^{v_p(D)}$. Suppose $t<D$. If $L\ge t$, let $a=[L/t]$. When $D/t\nmid a$ the multiple $at$ is strictly larger than $L/p$ and cannot cancel in the first test at zero. If $D/t\mid a$, then $a\ge2$ and $(a-1)t>L/p$ since $p(a-1)\ge a+1$ (the exception $a=p=2$ is impossible because $D/t$ is prime to $p$). This predecessor cannot cancel either. Hence $L<t$, forcing $p\mid D$ and $l\le t<D$. Since $m$ is a unit, the second test becomes $[(m(p-1)+l)/p]\le l$, equivalent to $m-l\le1$. But $D\ge2t$ for odd $p$ and $D\ge3t$ for $p=2$, both contradicting $D\le t+2$. This proves necessity.
+
+\smallskip
+\noindent\emph{The remaining intervals.} Now $D=p^e$. For $2\le l\le D$ the first test is empty and the second is equivalent to $l\ge D-2$. For $l>D$ one always has $v\le l$. In the first test take $i=Dz$ with $1\le z\le h$. Since $mz\le l$, failure at some digit means $u<Dz$ and $mz\le v$, or
+$$L/D<pz-r\le l/m$$
+As $z,r$ vary, $pz-r$ ranges over $1,\ldots,ph$, including $h+1$. This proves exactly the strict bound in the last family.
+
+Finally $h_D(n)=v_p(n!)-v_p([n/D]!)$ for $D=p^e$. At $r=0$ Legendre's formula gives
+$$b_0=-[l/p]+[h/p]$$
+Thus $l\ge p$ is impossible for integral coefficients. With $l<p$ and $l\ge D-2$ we must have $D=p$ (also when $p=2$). Then $u=r$, $v\le r$, and all $h_a$ terms vanish. This gives the claimed integral list. The sign condition follows from Theorem~\ref{fuss:block}.
+\end{proof}
+
+Consider again the Fuss-Catalan numbers with $D=p^a$, $a\ge2$, studied modulo prime powers in \cite{KM}. At $l=1$ the digit $0$ has $u=v=0$, so $\widetilde Q_0$ has norm $1$. For every $1\le r<p$ we have
+$$u=p^{a-1}r<D,\qquad v=\left[\frac{(p^a-1)r+1}{p}\right]\ge p^{a-1}\ge2$$
+The denominator factor $mx+2$ survives, since $m=p^a-1>2$ and $u<D$. Its root $-2/m$ belongs to $\mathbf Z_p$. Thus every nonzero digit gives an unbounded quotient, despite the congruences for the individual coefficients.
+
+The distinction between the $2$ shifts matters already at $D=3$. For $p\ge5$ the unshifted ratio $\binom{3n}{n}$ has a pole for digits $r\ge(p+1)/2$ by \cite{digit}. In the quotient for $A_n$ this pole is removed by the factor $2x+1$.
+
+The cases with $l=1$ may also be checked by a direct enumeration of the digits. The program \texttt{fuss\_check.py} compares the classification with finite tests of this kind.
+
+\section{Sharp periods of blocks}
+
+We record the translation estimate that determines the period.
+
+{\samepage
+\begin{lemma}\label{fuss:translation}
+For $L\ge1$ let $b=[\log_p L]$, let $a$ be a $p$-adic unit, and let $y_0\in\mathbf Z_p$. Put $f(x)=\binom{ax+y_0}{L}$. For $W\in\mathcal A$ with nonzero constant reduction we have
+$$\min_{k\ge0}v_p\big((Wf)(k+p^n)-(Wf)(k)\big)=n-b$$
+for each $n\ge b$.
+\end{lemma}
+\par}
+
+\begin{proof}
+The binomial polynomials have integral values on $\mathbf Z_p$ by density. Vandermonde's identity gives
+$$f(k+p^n)-f(k)=\sum_{j=1}^L \binom{ap^n}{j}\binom{ak+y_0}{L-j}$$
+The coefficient of the $j$th term has valuation at least $n-v_p(j)\ge n-b$, since it equals $(ap^n/j)\binom{ap^n-1}{j-1}$. At $j=p^b$ this is an equality, because every factor $(ap^n-i)/i$ for $1\le i<p^b$ is a unit. For a finite sum in the basis $\binom{y}{i}$ the minimum valuation of its values on $\mathbf Z_p$ equals the least valuation among its coefficients. Indeed the $i$th coefficient is the $i$th forward difference at zero. The points $ak+y_0$ for $k\ge0$ are dense, so the same minimum occurs there. Finally $W(k+p^n)-W(k)$ belongs to $p^{n+1}\mathbf Z_p$ by the assumption on the reduction, whereas $W(k)$ is a unit. The minimum is unchanged.
+\end{proof}
+
+The loss of precision $b$ in the lemma accounts for the dependence of the period on the parameters. Passing to longer blocks costs no additional digits.
+
+{\samepage
+\begin{theorem}
+All the $Q_r$ take values in $\mathbf Z_p$ precisely in the families
+$$
+\begin{aligned}
+l=1,\quad m=p^e\quad &\text{or}\quad l=D-1,\quad D=p^e,\\
+l=1,\quad m\in\{1,2\}\quad &\text{or}\quad l=D-2\ge1,\quad D=p
+\end{aligned}
+$$
+where $e\ge1$. Set $b=e-1$ on the first line and $b=0$ on the second, consistently on overlaps. For all $d,s\ge1$ the vector $(B_{d,c})_{0\le c<p^d}$ then has integral values and least period $p^{s+b}$ modulo $p^s$. At $d=1$ each $r>0$ has this period for $l=1$, $m=p^e$, and each $r<p-1$ has it for $l=D-1$, $D=p^e$.
+\end{theorem}
+\par}
+
+\begin{proof}
+\emph{Necessity.} Boundedness follows from integrality. First rule out all $l\ge D$ in the bounded list. Write $l=jD+a$ with $0\le a<D$. Then $j\ge1$ and $a+j\le D-1$. For $l>D$ this follows from the last family in Theorem~\ref{fuss:classbody}, which also excludes multiples of $D$ there. By Lagrange inversion applied to $F-1=zF^D$, the generating function is $F^l$, where $F=1+zF^D$. Since $D=p^e$, Frobenius gives
+$$F^l=(1+z+z^{D+1})^a(1+z^D)^j \ (p,z^{D^2})$$
+At $n=(a+j)D+a<D^2$ the displayed polynomial has leading coefficient $1$. At $[n/D]=a+j<D$ it has coefficient $0$ since $a+j>a$. Integral digit quotients would force $v_p(R_n)\ge v_p(R_{[n/D]})$ by $e$ successive divisions of the index by $p$, a contradiction.
+
+For $l=D-2\ge2$ and $e\ge2$, let $w=p^{e-1}$. At digit zero, $v=w-1$, $b_0=1-w$, and the denominator factors $Dx+i$ have constant valuation on $\mathbf Z_p$ since $i<D$. Thus the minimum valuation of $Q_0$ is
+$$b_0+v_p((l-v)!)=1-w+v_p(((p-1)w-1)!)=1-e<0$$
+Indeed $H_m(l)/H_m(v)$ is $(l-v)!$ times an integral-valued binomial polynomial, and its minimum occurs at $x=-v/m$ by density, meaning the valuation there also occurs at integers $\ge0$. The factorial evaluation follows by removing the last factor from $((p-1)w)!$.
+
+\smallskip
+\noindent\emph{Digit estimates.} For $l=1$, $m=p^e$ and $r>0$, the factorization of $\widetilde Q_r$ from Section 4 gives
+$$\widetilde Q_r(x)=W_r(x)\binom{Dx+L}{L},\quad L=p^{e-1}r,\qquad W_r(x)=U_r(x)(mx+1)\prod_{j=1}^L(1+mx/j)^{-1}$$
+Since $L<p^e$, $W_r$ is integral with nonzero constant reduction. The zero digit is itself such a unit. In the other power family, $l=D-1$, $D=p^e$, we have $u=v=p^{e-1}(r+1)-1$ and $L=l-v=p^{e-1}(p-1-r)$. Therefore
+$$\widetilde Q_r(x)=W_r(x)\binom{mx+l}{L},\qquad W_r(x)=\frac{U_r(x)}{\binom{D-1}{L}} \prod_{i=u+1}^{D-1}(1+Dx/i)^{-1} \,(Dx+D-1)$$
+Here the formula follows by putting back the missing final denominator factor $Dx+D-1$ in both numerator and denominator. The constant $\binom{D-1}{L}$ is a unit, as follows by expanding $(1+z)^{D-1}$ modulo $p$. Thus again $W_r$ is integral with nonzero constant reduction, and $r=p-1$ gives a unit. For $L>0$ each binomial in these $2$ cases has $[\log_p L]=e-1$. Lemma~\ref{fuss:translation} gives integrality and the exact period $p^{s+e-1}$. A possible sign $(-1)^k$ has no effect at shifts $2^n$ with $n\ge1$ and is invisible modulo $2$ when $n=0$.
+
+The remaining families have integral signed interpolants. Their shifts by $p^n$ change values by multiples of $p^n$ for every $n\ge0$, also after restoring the sign. For sharpness choose digit zero. For $l=1$, $p\nmid m$, it equals $mx+1$ times a unit with constant reduction, up to the sign. For $l=D-2\ge2$, $D=p$, it is $\prod_{j=1}^l(mx+j)$ times such a unit, since $u=v=0$ and $l<p$. These reductions have simple roots and degree less than $p$. A shift by one changes a value modulo $p$ since the reduction has both a zero and a nonzero value. For each $n\ge1$, evaluating the shift difference at an integer lifting a simple root gives valuation $n$, by the first-order Taylor expansion modulo $p^{n+1}$.
+
+\smallskip
+\noindent\emph{Passage to every depth.} For $c=\sum_{j=0}^{d-1}r_jp^j$, telescoping gives
+$$B_{d,c}(k)=\prod_{j=0}^{d-1} Q_{r_j}\!\left(p^{d-1-j}k+\left[c/p^{j+1}\right]\right)$$
+This proves integrality and the common period $p^{s+b}$. Use a most significant digit witnessing sharpness above. In the first power family choose all subsequent digits zero, and in the second choose all subsequent digits $p-1$. In the remaining cases take all digits zero. All factors after the first are then units with constant reduction as functions of $k$. Indeed their arguments have a factor $p$ on $k$, their signs are constant, and in the last cases $Q_0(0)=1$. The sharp shift remains sharp by Lemma~\ref{fuss:translation} or the same simple-root argument. The least period divides any period by division with remainder, so failure at $p^{s+b-1}$ proves the result.
+\end{proof}
+
+Thus in every integral family, with $H=p^{s+b}$, one obtains
+$$R_{p^d(k+H)+c}R_k= R_{p^dk+c}R_{k+H} \ (p^{s+v_p(R_k)+v_p(R_{k+H})})$$
+Sharpness refers to the normalized vector, without a claim about the least period after denominators have been cleared.
+
+\begin{center}
+\hypersetup{linkcolor=linkred}
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners=2pt,
+align=center,inner sep=5pt,text width=3.3cm}]
+\node[box] (a) at (0,0) {Shifted factorials\\and a unit series};
+\node[box] (b) at (4.45,0) {Linear factors\\on the unit disc};
+\node[box] (c) at (8.9,0) {Pole test and\\Gauss norm};
+\node[box] (d) at (4.45,-1.85) {One binomial\\polynomial};
+\node[box] (e) at (8.9,-1.85) {Sharp translation\\and block periods};
+\draw[->] (a) to (b);
+\draw[->] (b) to (c);
+\draw[->] (b) to node[right,font=\scriptsize] {power cases} (d);
+\draw[->] (d) to (e);
+\end{tikzpicture}
+\end{center}
+
+The period calculation combines a Gauss norm estimate with a divisor calculation and a bound on first differences. The program \texttt{fuss\_check.py} also checks these block periods.
+
+\section{Catalan permutations}
+
+We return to the Catalan numbers $C_n=\binom{2n}{n}/(n+1)$. A single coordinate of the normalized vector can sometimes determine the index to any prescribed precision. We first determine when this happens.
+
+Fix $P=p^d$ with $d\ge1$. For $0\le c<P$ put
+$$B_c(k)=\frac{C_{Pk+c}}{C_k},\qquad f_c(k)=\frac{B_c(k)}{C_c}$$
+Thus $f_c(0)=1$. All cancellations in these rational numbers must be performed before reducing modulo a power of $p$.
+
+{\samepage
+\begin{lemma}\label{dig:factor}
+Write $\varepsilon=1$ for odd $p$ and $\varepsilon=-1$ for $p=2$. There are restricted series $U_c\in1+p\mathbf Z_p\langle x\rangle$ such that
+$$
+f_c(x)=\varepsilon^x U_c(x)
+\begin{cases}
+x+1&2c<P,\\
+(x+1)(2x+1)&2c\ge P,\ c<P-1,\\
+2x+1&c=P-1
+\end{cases}
+$$
+on $\{0,1,\ldots\}$, hence by continuous extension on $\mathbf Z_p$. At $2$ the sign denotes the locally constant parity character.
+\end{lemma}
+\par}
+
+\begin{proof}
+Put $G_k=\binom{2k}{k}$. Cancellation of the factorials gives
+$$f_c(k)=(k+1)\frac{G_{Pk}}{G_k} \frac{\prod_{j=1}^{2c}(1+2Pk/j)} {\prod_{j=1}^c(1+Pk/j)\prod_{j=1}^{c+1}(1+Pk/j)}$$
+After extraction of the sign, the central binomial quotient belongs to $1+p\mathbf Z_p\langle x\rangle$ by successive applications of Lemma~\ref{fuss:unit}. Every short product factor with $j\ne P$ belongs to this group too, since $j<2P$. The index $P$ occurs in the numerator precisely when $2c\ge P$ and in the denominator precisely when $c=P-1$. Keeping these factors gives the $3$ cases.
+\end{proof}
+
+Recall that an isometry of $\mathbf Z_p$ preserves the valuation of every difference. Such a map permutes the residue classes modulo every $p^s$, by injectivity on a finite set, and is onto by passage to the inverse limit.
+
+{\samepage
+\begin{theorem}\label{dig:coord}
+The map $f_c$ is an isometry of $\mathbf Z_p$ precisely in the following cases.
+$$
+\begin{array}{|c|l|}\hline
+p\text{ odd}& 2c<P\ \text{or}\ c=P-1\\
+p=2&c<P-1\\ \hline
+\end{array}
+$$
+For $B_c$ one must in addition have $p\nmid C_c$. With $w=v_p(C_c)$, the least period of $B_c$ modulo $p^s$ is $p^{\max(0,s-w)}$ except at $p=2$, $c=P-1$. In this last case it is $1$ for $s=1,2$ and $2^{s-1}$ for $s\ge3$.
+\end{theorem}
+\par}
+
+\begin{proof}
+Every $U\in1+p\mathbf Z_p\langle x\rangle$ satisfies $U(x)-U(y)\in p(x-y)\mathbf Z_p$. Consequently $U(x)(ax+b)$ is an isometry for $a\in\mathbf Z_p^\times$, $b\in\mathbf Z_p$, by subtracting $2$ values. At $2$ we may absorb $2x+1$ into $U$, and a parity sign preserves distances for such a map. Indeed on a parity class the sign is constant, and between classes the images remain different modulo $2$. This proves the positive assertions.
+
+At odd primes the middle polynomial has $2$ distinct roots modulo $p$. Hence it gives no permutation. Nevertheless its derivative at $-1$ is a unit. The same holds for $f_c$ by the lemma. Thus for every $n\ge1$ the difference at $-1$ with step $p^n$ has valuation $n$. The same valuation is attained at integers $\ge0$ by density. The reduction modulo $p$ is nonconstant, since the values at $-1$ and zero differ. As $f_c$ is $1$-Lipschitz, the least period modulo $p^s$ is $p^s$. Multiplication by $C_c$ now gives the claimed formula, also in the isometric cases.
+
+At $2$ the last coordinate is constant modulo $2$. For this coordinate use the identity $C_{n-1}=G_n/(2(2n-1))$ to write
+$$B_{P-1}(k)=\frac{2k+1}{2P(k+1)-1}\frac{G_{P(k+1)}}{G_{k+1}} =(-1)^k(2k+1)V(k)$$
+where $V\in1+4\mathbf Z_2\langle x\rangle$ by the stronger dyadic estimate of Lemma~\ref{fuss:unit}. This is $1$ modulo $4$. On each parity class the valuation of a difference is exactly $1+v_2(x-y)$, since the variation of $V$ is divisible by $4(x-y)$. The images of a shift by $2^{s-1}$ therefore agree modulo $2^s$ for $s\ge3$, while the shift by $2^{s-2}$ fails. This proves the assertion on the least period.
+\end{proof}
+
+We can also describe geometrically what happens in the middle case at odd primes.
+
+{\samepage
+\begin{proposition}
+If $p$ is odd and $2c\ge P$, $c<P-1$, there exist $\alpha\in\mathbf Z_p$ and a surjective isometry $\varphi$ of $\mathbf Z_p$ such that
+$$f_c(x)=f_c(\alpha)+2\varphi(x)^2,\qquad \varphi(\alpha)=0$$
+Every value in the image except $f_c(\alpha)$ has exactly $2$ inverse images.
+\end{proposition}
+\par}
+
+\begin{proof}
+The reduction of $f_c$ as a restricted series is $2x^2+3x+1$. Its derivative has a unique simple root modulo $p$, which lifts uniquely to a zero $\alpha$ in $\mathbf Z_p$. Expanding at $\alpha$ gives $f_c(x)-f_c(\alpha)=2(x-\alpha)^2W(x)$ with $W\in1+p\mathbf Z_p\langle x\rangle$. The binomial series gives a square root in the same group since $p$ is odd. Take $\varphi(x)=(x-\alpha)\sqrt{W(x)}$ and use the isometry argument above.
+\end{proof}
+
+\section{Iteration of Catalan quotients}
+
+Let us now use the value of the quotient as the next index. By Theorem~\ref{dig:coord}, the map
+$$T(x)=\frac{C_{p^d x}}{C_x}\qquad(x=0,1,\ldots)$$
+extends to an isometry of $\mathbf Z_p$. Thus we can iterate the induced permutation at any finite precision. For instance at $p=3$, $d=1$, the complete cycle modulo $9$ is
+$$0\to1\to5\to6\to7\to2\to3\to4\to8\to0$$
+For a $1$-Lipschitz map of $\mathbf Z_p$, a single cycle at every precision means minimality or, equivalently, Haar ergodicity. See Anashin and Khrennikov \cite{AK}.
+
+No fixed precision suffices for arbitrary isometries. One can add $1$ cyclically to the $s$ lowest digits and leave all higher digits unchanged. For odd $p$ our maps $x+1+pH(x)$ with $H\in\mathcal A$ admit a test modulo $p^2$, even at $3$. For the general theory of lifting cycles of restricted series see Fan and Liao \cite{FL}.
+
+{\samepage
+\begin{theorem}\label{dig:cycles}
+For every depth $d\ge1$ and precision $s\ge1$, the permutation of $\mathbb Z_{p^s}$ induced by $T$ has the following cycle lengths, including multiplicities.
+$$
+\begin{array}{|c|l|}\hline
+p\text{ odd}& p^s\\
+p=2,\ s\le2&2^s\\
+p=2,\ s\ge3&2^{s-1},\ 2^{s-1}\\ \hline
+\end{array}
+$$
+In particular at every odd prime $T$ is conjugate by an isometry of $\mathbf Z_p$ to the translation $x\to x+1$.
+\end{theorem}
+\par}
+
+\begin{proof}
+Assume first that $p$ is odd. Writing $P=p^d$ and $G_x=\binom{2x}{x}$ at integral arguments, we have
+$$T(x)=\frac{x+1}{Px+1}\frac{G_{Px}}{G_x}=x+1+pH(x), \qquad H\in\mathbf Z_p\langle x\rangle$$
+To determine $H$ modulo $p$ we use a congruence of Babbage-Wolstenholme type. At $k=1$ the quotient $G_{pk}/G_k$ is $\binom{2p-1}{p-1}$. For $p\ge5$ the Ljunggren-Jacobsthal congruences give $G_{pk}/G_k=1\ (p^3)$ for all $k$, even when $p\mid G_k$. See Granville \cite{Granville}. We only need precision $2$, including at $3$. Remove the multiples of $p$ from the factorials. Each remaining block, divided by $(p-1)!$, gives
+$$\prod_{i=1}^{p-1}(1+pj/i)=1\ (p^2)$$
+because the sum of the inverses of $1,\ldots,p-1$ vanishes modulo $p$. Hence $G_{Pk}/G_k=1$ modulo $p^2$ by telescoping. It follows that
+$$
+H(k)=
+\begin{cases}
+-k(k+1)& d=1,\\
+0&d>1
+\end{cases}
+\ (p)
+$$
+Consequently $1+\sum_{k=0}^{p-1}H(k)$ is a unit. Its residue is $1$ except for $p=3$, $d=1$, when it is $-1$.
+
+For $n\ge1$ put $S_n=\sum_{k=0}^{p^n-1}H(k)$. Taylor expansion at $k$ for the $p$ arguments $k+jp^n$ gives $S_{n+1}=pS_n$ modulo $p^{n+1}$. Indeed the first derivative term has the factor $p^n\sum_{j=0}^{p-1}j$ and the remaining terms are divisible by $p^{2n}$. Thus $S_n=p^{n-1}S_1$ modulo $p^n$.
+
+Modulo $p$ we have a single cycle. If this holds modulo $p^n$, summing the increments along one orbit gives
+$$T^{p^n}(x)-x=p^n+pS_n=p^n(1+S_1)\ (p^{n+1})$$
+where powers of $T$ denote iterates. We used the fact that $H$ is $1$-Lipschitz. This is a nonzero translation on the $p$ lifts of each point, proving the induction. In particular $k\to T^k(0)$ preserves all congruences in both directions and has dense image. Extending by continuity gives the asserted conjugacy.
+
+At $p=2$ put $U(x)=(-1)^xG_{2x}/G_x$ at integers $\ge0$. By Lemma~\ref{fuss:unit} it extends to $1+4\mathbf Z_2\langle x\rangle$, with $U(0)=1$. We have
+$$T(x)=(-1)^x\frac{x+1}{1+2^d x}\prod_{j=0}^{d-1}U(2^j x)$$
+Modulo $16$ this formula stabilizes for $d\ge4$, because $U(2^j x)=1$ modulo $16$ for $j\ge2$.
+
+Starting at $0$, direct division of Catalan numbers gives the following iterates modulo $16$.
+$$
+\begin{array}{|c|rrrrr|}\hline
+d&0&T(0)&T^2(0)&T^3(0)&T^4(0)\\ \hline
+1&0&1&2&7&8\\
+2&0&1&14&7&8\\
+3&0&1&6&7&8\\
+4&0&1&6&7&8\\ \hline
+\end{array}
+$$
+Thus $T$ has one cycle modulo $4$. Modulo $8$ the orbit of zero has length $4$ and the orbit of $4$ gives the other $4$ points, since $T$ is an isometry. Also $T^4(0)-0$ has valuation $3$.
+
+On either parity class the displayed formula is a restricted series with integral coefficients when the sign is fixed. Its derivative is $(-1)^x(1-2^d)$ modulo $4$, since the unit product is $1$ modulo $4$ as a series and the denominator squared is $1$ modulo $4$. The parity alternates. Thus every iterate $L$ of length divisible by $4$ has $L'(x)=1$ modulo $4$ on either class. If $b=L(x)-x$ has valuation $n\ge3$, then
+$$L^2(x)-x=b(1+L'(x))+b^2z,\qquad z\in\mathbf Z_2$$
+has valuation $n+1$. Moreover $T^4(4)-4=T^4(0)$ modulo $16$ by the same Taylor expansion at zero with increment $4$. Starting at $0$ and $4$ and squaring the fourth iterate successively, each cycle therefore doubles in length at every lift from modulus $8$ on. This accounts for every point.
+\end{proof}
+
+For the residues of individual Catalan numbers modulo $2^s$, Liu and Yeh \cite{LY} give a formula in terms of binary digits. Here division precedes reduction. The program \texttt{catalan.py} checks the coordinate periods and the cycle decompositions separately. The $2$ questions can give different answers even for the first digit at $2$. Modulo $8$ the function $k\to C_{2k}/C_k$ has least period $8$, but its fourth iterate fixes every residue.
+
+The other coordinates lead to a small exception at the prime $3$. Recall that $f_c$ has been divided by the constant $C_c$, which can itself have positive valuation.
+
+{\samepage
+\begin{theorem}\label{dig:others}
+For odd $p$, the map $f_c$ induces a single cycle modulo every $p^s$ if and only if $2c<P$ and, when $p=3$ and $d\ge2$, also $c\le3^{d-1}-2$. At $2$, all $0\le c<P-1$ have the cycle lengths of $f_0$ at every precision. The last dyadic coordinate fails to permute the residues modulo $2$.
+\end{theorem}
+\par}
+
+\begin{proof}
+Suppose $p$ is odd. Theorem~\ref{dig:coord} excludes the middle coordinates. The last coordinate reduces to $2x+1$ by Lemma~\ref{dig:factor}, hence has the fixed point $-1$ modulo $p$. For $2c<P$ write $f_c=x+1+pH$ with $H\in\mathcal A$. The summation and lifting argument of Theorem~\ref{dig:cycles} works verbatim here. It shows that one cycle lifts to all precisions precisely when
+$$1+\sum_{k=0}^{p-1} H(k)\ne 0\ (p)$$
+Indeed, a zero residue makes the $p$-th iterate at zero return to zero modulo $p^2$.
+
+Put $q=p^{d-1}$, $h_0=0$ and $h_j=\sum_{i=1}^j 1/i$ for $1\le j<p$. In the short products of Lemma~\ref{dig:factor} only the multiples of $q$ contribute to first order in $p$. The central binomial quotient is one modulo $p^2$ at integer arguments by the preceding proof. Thus
+$$H(k)= A k(k+1)\ (p),\qquad A=2h_{[2c/q]}-h_{[c/q]}-h_{[(c+1)/q]}$$
+For $p\ge5$ both power sums vanish modulo $p$. At $3$ their sum is $-1$ modulo $3$, so the sole obstruction is $A=1$ modulo $3$. Here $h_0,h_1,h_2$ reduce to $0,1,0$. For $d=1$ both $c=0$ and $c=1$ give $A=2$ modulo $3$. For $d\ge2$ the values up to $c=q-2$ are $0$ or $2$, and the values from $q-1$ through $(3q-1)/2$ are $1$.
+
+At $2$, the case $d=1$ is settled. Let $d\ge2$ and $c<P-1$. Canceling the even factors of the numerator in Lemma~\ref{dig:factor} gives the identity of functions
+$$f_c(x)= f_0(x) \frac{\prod_{1\le j\le 2c,\ j\ {\rm odd}}(1+2Px/j)} {\prod_{2\le j\le c+1}(1+Px/j)}$$
+All the linear coefficients in this multiplier are divisible by $4$ except possibly the single denominator factor $1+2x$ with $j=P/2$. Consequently, writing the multiplier as $1+2u x+4V(x)$ with $V\in x^2\mathcal A$, we have $V(1)= u^2\ (2)$. In fact all terms of degree at least $3$ are divisible by $8$, and the quadratic coefficient modulo $8$ is $4$ if the exceptional factor occurs and zero otherwise.
+
+Write $f_0(x)=(-1)^x(x+1)(1+2a x+4B(x))$ with $B\in x^2\mathcal A$. The preceding proof gives even $a$, since $P$ is divisible by $4$. Multiplication by the last fraction replaces $a$ by $a+u$ and $B(1)$ modulo $2$ by $B(1)+V(1)+au$. Thus the parity of $a^2-B(1)$ is unchanged. For any map $L$ of this displayed shape, substitution at $0,1,L(1)$ gives
+$$L(1)=-2-4a-8B(1),\qquad L^3(0)=-1+8(a^2-B(1))\ (16)$$
+Indeed $L(1)$ is even and $4B(L(1))$ is divisible by $16$. The table for $f_0$ therefore gives $f_c^3(0)=7$ and $f_c^4(0)=8$ modulo $16$. Each map alternates parity and on each parity class its derivative is $(-1)^x(1+2(a+u))$ modulo $4$. Thus its fourth iterate has derivative one modulo $4$. The lifting argument at zero and $4$ from Theorem~\ref{dig:cycles} applies, completing the proof.
+\end{proof}
+
+The program \texttt{catalan\_offsets.py} checks the offset criterion by iterating the exact normalized quotients after reduction. For example, the failure at $p=3$, $d=2$, $c=2$ occurs despite the fact that the coordinate is an isometry.
+
+For polynomials on $\mathbf Z_3$, Durand and Paccaut \cite{DP} characterize minimality in terms of the coefficients. For the restricted series $f_c$ the offsets excluded at $3$ give several different cycle decompositions. Our lifting argument uses the ideas of desJardins and Zieve \cite{DZ} and Fan and Liao \cite{FL}. Write $v_p(0)=+\infty$.
+
+{\samepage
+\begin{lemma}\label{dig:lift}
+Let $p$ be odd, $g(x)=x+pH(x)$ with $H\in\mathcal A$. The iterates satisfy
+$$v_p(g^n(x)-x)=v_p(g(x)-x)+v_p(n)$$
+for every $x\in\mathbf Z_p$ and every integer $n\ge1$.
+\end{lemma}
+\par}
+
+\begin{proof}
+Put $b=g(x)-x$, with $t=v_p(b)<\infty$, the fixed point case being immediate. For $i\ge0$ the increments of the orbit are $b$ modulo $p^{t+1}$ by induction and the Lipschitz property of $H$. In particular $g^i(x)=x+ib$ modulo $p^{t+1}$. Taylor expansion gives the $i$th increment modulo $p^{t+2}$ as $b+pibH'(x)$, since $1+2t\ge t+2$. Summing for $0\le i<p$ gives $pb$ modulo $p^{t+2}$, using $p\mid\sum_{i=0}^{p-1}i$. The iterate $g^p$ again has the stated shape. Repetition and the first congruence for an iteration count prime to $p$ give the result.
+\end{proof}
+
+{\samepage
+\begin{theorem}[Exceptional offsets at $3$]\label{dig:exception}
+Take $P=3^d$, $d\ge2$, $P/3-1\le c\le(P-1)/2$, and $f=f_c$. Assign the type $e$ by the first applicable line
+$$
+\begin{array}{|c|l|}\hline
+2& d=2\ \text{or}\ c+1<4P/9\\
+3& d=3\ \text{or}\ c+1<13P/27\\
+4& \text{otherwise}\\ \hline
+\end{array}
+$$
+For $e=2,3$ every cycle modulo $3^s$, $s\ge1$, has length $3^{1+\max(0,s-e)}$. There are no periodic points on $\mathbf Z_3$.\par\nobreak
+For $e=4$ there is exactly one periodic orbit on $\mathbf Z_3$, of length $3$. Write $3\alpha$ for its point in $3\mathbf Z_3$. Its reduction always gives one $3$-cycle. For every $0\le h\le s-2$ add
+$$\frac{2\cdot 3^{s-1-h}}{L_h}\quad\text{cycles of length}\quad L_h=3^{1+\max(0,s-4-h)}$$
+These are all the cycles, with $h=v_3(y-\alpha)$ for their points $3y$ in $3\mathbf Z_3$.
+\end{theorem}
+\par}
+
+\begin{proof}
+The proof uses a computer-assisted calculation with \texttt{returns.py} for $189$ offsets at depths $2$ through $6$.
+
+Reduction of $f$ gives $x+1$ as a polynomial, so $g=f^3$ has the shape of Lemma~\ref{dig:lift}. Every orbit visits the zero residue class once in every $3$ steps. The key calculation in $\mathcal A$ is
+$$g(3y)-3y=3^e V(y),\qquad V(y)=
+\begin{cases}
+a,\quad a\in\mathbb F_3^\times & e=2,3\\
+y+a,\quad a\in\mathbb F_3 & e=4
+\end{cases}\ (3)$$
+We give a finite certificate for this series calculation, including the reduction from unbounded depth.
+
+For $d\ge6$ put $Q=3^{d-4}$ and $c=AQ+b$, $0\le b<Q$. In the short products in the proof of Lemma~\ref{dig:factor}, factors with index not divisible by $Q$ are one modulo $3^5$ coefficientwise. The retained factors use $P/Q=81$ and the upper bounds $[2c/Q],[c/Q],[(c+1)/Q]$. Replace $d$ by $6$, $Q$ by $9$ and $c$ by $9A+b'$ where $b'=0$ for $2b<Q$, $b'=8$ for $b=Q-1$, and $b'=5$ otherwise. Indeed the pair $([2b/Q],[(b+1)/Q])$ is respectively $(0,0),(1,1),(1,0)$ in these cases and is unchanged by the replacement. This preserves all $3$ bounds and the range of offsets. It preserves the type since the cutoff values for $c+1$ are $36Q$ and $39Q$. For the central binomial quotient the factors at $3^j x$ with $j\ge4$ are one modulo $3^5$ by Lemma~\ref{fuss:unit} and their value at zero. Thus $f$ is unchanged modulo $3^5$ in $\mathcal A$. The same holds for its iterates by integral composition.
+
+For depths $2$ through $6$ we specify the entire calculation. Write $D(y)=g(3y)-3y$. Terms of degree at least $5$ in $D$ vanish modulo $3^5$. In the basis $1,y,y(y-1),\ldots$ the first $5$ coefficients modulo $3^5$ are
+$$b_j=\frac{1}{j!}\sum_{i=0}^j(-1)^{j-i}\binom ji D(i),\qquad 0\le j\le4$$
+Indeed each higher monomial has integral coefficients in this basis, so discarding the tail does not lose precision. Compute the $5$ values modulo $3^6$, enough for the indicated divisions, by applying $f$ $3$ times to $3i$ with reduction after each step. To evaluate each Catalan quotient record the valuation and unit of each factorial separately. The unit of $n!$ equals the unit of $[n/3]!$ times the product of the integers up to $n$ prime to $3$, and the valuation increases by $[n/3]$ relative to $[n/3]!$. Blocks of $729$ successive integers repeat the unit product modulo $729$.
+
+The counts in the table, reproduced by \texttt{returns.py}, use the offset intervals in the statement. In every column the test is $3^e\mid b_j$ for all $j$, then reduction of $(b_0,\ldots,b_4)/3^e$ modulo $3$ to $(a,0,0,0,0)$ with $a\ne0$ in the first $2$ columns and $(a,1,0,0,0)$ in the last.
+$$\begin{array}{|c|rrr|}\hline
+d&e=2&e=3&e=4\\ \hline
+2&3&0&0\\
+3&3&3&0\\
+4&9&3&3\\
+5&27&9&6\\
+6&81&27&15\\ \hline
+\end{array}$$
+This proves the series calculation by an exhaustive test on $189$ offsets. The extra precision was used only in the finite difference divisions.
+
+For the first $2$ types the displacement has valuation exactly $e$. In the last type $V$ is a surjective isometry by subtracting values, so it has a unique root $\alpha$ and the displacement has valuation $4+v_3(y-\alpha)$. Lemma~\ref{dig:lift} now gives all return times, including the assertion about periodic points. The shell of valuation $h$ in the $y$ variable contains $2\cdot3^{s-2-h}$ residues modulo $3^{s-1}$. Taking their images under $f$ and $f^2$ triples the count, giving the multiplicities stated.
+\end{proof}
+
+How often does the periodic orbit occur? For $d\ge4$ the numbers of offsets of types $2,3,4$ are respectively
+$$\frac{P}{9},\qquad \frac{P}{27},\qquad \frac{P+81}{54}$$
+by subtraction of the endpoints in Theorem~\ref{dig:exception}. Thus among the exceptional offsets the proportion with a periodic orbit tends to $1/9$.
+
+The remaining isometric coordinate at an odd prime has a different reduction, with a fixed point. We take the order of $2$ in $\mathbb F_p^\times$.
+
+{\samepage
+\begin{theorem}[The last coordinate]\label{dig:last}
+For odd $p$ put $f=f_{P-1}$, $m_0=ord_p(2)$ and
+$$q=\frac{2^{m_0}-1}{p}-3m_0\,{\bf 1}_{d=1}$$
+There is a unique fixed point $\alpha$ of $f$ in $\mathbf Z_p$. For $x$ with $h=v_p(x-\alpha)<s$, put $t=v_p(f^{m_0}(x)-x)$. The cycle length modulo $p^s$ is
+$$m_0 p^{\max(0,s-t)}$$
+where the exponent is zero for $t=\infty$. If $p\nmid q$ we have $t=1+h$. In this case, besides the fixed point there are exactly $(p-1)/m_0$ cycles of each length $m_0p^j$ for $0\le j<s$. If $p\mid q$, every such $t$ is at least $2+h$.
+\end{theorem}
+\par}
+
+\begin{proof}
+We have $f=2x+1$ modulo $p$ in $\mathcal A$, so $f(x)-x$ is a surjective isometry. The fixed point reduces to $-1$. Centering at it, the quotient $(f(x)-\alpha)/(x-\alpha)$ is $2$ modulo $p$. Thus a return modulo $p^s$ for $h<s$ requires an iteration count divisible by $m_0$. The map $g=f^{m_0}$ reduces to the identity as a polynomial. Lemma~\ref{dig:lift} gives the general formula.
+
+Write $J(x)=G_{Px}/G_x$ as in Section 7. We have $J=1$ modulo $p^2$ coefficientwise. For $p\ge5$ this follows in Lemma~\ref{fuss:unit} from $p\mid S_1$ in $\mathbf Z_p$ and the bounds there for $j\ge2$. At $3$ the possible loss for $j=2$ is removed by $P_2(2x)-2P_2(x)=2x^3-x^2$, and for $j=3$ by $S_3=9/8$. The remaining bounds are at least $2$. Using $C_{n-1}=G_n/(2(2n-1))$ we obtain
+$$f(x)=(2x+1)\frac{1-2P}{1-2P(x+1)}\frac{J(x+1)}{J(1)}
+=(2x+1)(1+2Px)\ (p^2)$$
+as restricted series. At the fixed point the derivative is $2-6P$ modulo $p^2$. After centering, the quadratic term is $4P x^2$ modulo $p^2$ and the higher terms vanish to this precision. Under $m_0$ iterations the quadratic term disappears since its coefficient is $4P\,2^{m_0-1}\sum_{i=0}^{m_0-1}2^i$ modulo $p^2$. Consequently
+$$g(\alpha+x)-\alpha-x=pq x+p^2 x W(x),\qquad W\in\mathcal A$$
+This proves the valuation assertions. A shell with $h<s$ contains $(p-1)p^{s-1-h}$ residues, giving the count when $p\nmid q$.
+\end{proof}
+
+The general return formula uses only the displacement of one iterate of length at most $p-1$, to precision $s$. Thus it also applies at the exceptional primes without requiring a uniform bound on the extra divisibility. The computations in \texttt{returns.py} include independent comparisons with direct Catalan numbers.
+
+For $p\mid q$ we count solutions of congruences for a single restricted series. For the corresponding polynomial methods with root trees and prime power counts see Z\'u\~niga-Galindo \cite{ZG} and Dwivedi, Mittal and Saxena \cite{DMS}. Here we also vary the depth of the Catalan coordinate.
+
+For a fixed depth one can count the solutions of a single congruence. To sum over depths we need to know what happens when $2$ terms of the displacement have the same valuation. The critical depth depends on the distance to a zero, but the distribution of the extra cancellation eventually stays the same.
+
+{\samepage
+\begin{lemma}[Equal valuations]\label{dig:equal}
+Let $W\in\mathcal A$ have a zero $b\in\mathbf Z_p$ of multiplicity $k\ge1$. Write
+$$W(b+x)=p^a x^k U(x),\qquad p^a U\in\mathcal A,\qquad v_p(U(0))=0$$
+Let $V(u,y)\in\mathbf Z_p\langle y\rangle[[u]]$ with $V(0,b)$ a unit. Put $l=v_p(k)$ and $L=2l+1$. For $n\ge a+L$, set $e=a+kn$ and $y=b+p^n z$. Then
+$$v_p(W(y)+p^e V(p^e,y))-e$$
+has the same distribution for all such $n$, with $z$ uniform on $\mathbf Z_p^\times$. Its probability generating function is rational over $\mathbb Q$.
+\end{lemma}
+\par}
+
+\begin{proof}
+After division by $p^e$ the series in $z$ is
+$$H_n(z)=z^k U(p^n z)+V(p^e,b+p^n z)=U(0)z^k+V(0,b)\ (p^L)$$
+coefficientwise. Indeed the nonconstant terms of $U(p^n z)$ have valuation at least $n-a$, and the terms lost from $V$ have valuation at least $\min(e,n)$. Denote the polynomial on the right by $H$. At every unit $z_0$ we have $v_p(H_n'(z_0))=v_p(H'(z_0))=l$.
+
+On the class $z=z_0+p^{l+1}w$ Taylor expansion gives
+$$H_n(z)=H_n(z_0)+p^{l+1}H_n'(z_0)w+p^{L+1}R_n(w)$$
+with $R_n\in\mathcal A$. If $v_p(H(z_0))<L$, this valuation holds on the whole class. Otherwise division by $p^L$ gives a unit linear coefficient and higher coefficients divisible by $p$. Subtracting values shows that the resulting map preserves distances. It permutes every finite residue ring and therefore preserves Haar measure.
+
+Thus the generating function on this class is
+$$\begin{cases}
+B^{v_p(H(z_0))}&v_p(H(z_0))<L\\
+\displaystyle B^L\frac{1-1/p}{1-B/p}&v_p(H(z_0))\ge L
+\end{cases}$$
+Averaging over the $(p-1)p^l$ unit classes proves both assertions, including when $p\mid k$.
+\end{proof}
+
+We apply this calculation to the cycles of the last coordinate. A shell is specified by the valuation of the distance to the fixed point.
+
+Write $m=m_0$ in the rest of this section. Put $D_d(y)=f^m(\alpha+y)-\alpha-y$, using the fixed point at depth $d$. For $r\ge1$ let
+$$N_{d,r}=p^r\int_{\mathbf Z_p}{\bf1}_{v_p(D_d(y))\ge r}\,dy$$
+with normalized Haar measure. For the count on the shell $v_p(y)=h$ restrict the integral to that shell, writing $N_{d,r,h}$, which is an integer for $r>h$.
+
+{\samepage
+\begin{theorem}[All last-coordinate multiplicities]\label{dig:counts}
+For every odd prime and every $d,s\ge1$ there is one fixed residue and the number of cycles of length $mp^j$ is
+$$
+\begin{cases}
+(N_{d,s}-1)/m & j=0\\
+(N_{d,s-j}-N_{d,s-j+1}/p)/m & 1\le j<s\\
+0 & j\ge s
+\end{cases}
+$$
+In the shell $0\le h<s$ the formulas hold with the corresponding shell counts, omitting the subtraction of $1$ and setting the answer to zero for $s-j\le h$. Each count is effective by a finite polynomial recursion using at most $ps$ displacement values at precision $s$. For each fixed $p$ the generating function of the shell multiplicities $c_{d,s,h,j}$,
+$$\sum_{d,s\ge1}\sum_{0\le h<s}\sum_{j\ge0}c_{d,s,h,j} Z^d X^s Y^h T^j$$
+is rational over $\mathbb Q$. This includes the primes with $p\mid q$ at any depth.
+\end{theorem}
+\par}
+
+\begin{proof}
+The shell is invariant by isometry. For $j=0$ use the solutions of $D_d=0$ modulo $p^s$ except the fixed residue. For $j>0$ we need $v_p(D_d)=s-j$ by Theorem~\ref{dig:last}. The numbers of points before taking the difference are $p^jN_{d,s-j}$ and $p^{j-1}N_{d,s-j+1}$. Division by $mp^j$ gives the result. Since $D_d(y)\in p y\mathcal A$, we always have $s-j>h$ in the second case.
+
+To compute $N_{d,r}$ take the polynomial reduction of $D_d$ modulo $p^r$. The fixed point is found by simple lifting. Lemma~\ref{fuss:unit} gives an effective truncation of the logarithm by its displayed bounds, and the terms of the exponential have valuations at least $n-v_p(n!)$ in degree $n$ of the exponential. Only finite polynomial operations remain, using geometric series for the unit denominators. Equivalently for total counts the translation by $\alpha$ can be omitted. On a shell substitute $y=p^h z$ with $z$ a unit and multiply Haar measure by $p^{-h}$.
+
+A useful size bound avoids composition of large polynomials. Put $\Delta A(y)=A(y+1)-A(y)$. For $A\in\mathcal A$ one has $j!\mid\Delta^j A(0)$, first by expanding monomials in falling factorials, then by convergence. Newton interpolation at integers $n\ge0$ followed by continuity thus gives, pointwise modulo $p^s$,
+$$D_d(y)=\sum_{0\le j<ps}a_j(y)_j,\qquad j!a_j=\Delta^j D_d(0)\ (p^s)$$
+Here $(y)_j$ denotes the falling factorial. Terms from $ps$ on vanish pointwise since $v_p((ps)!)\ge s$. Choose any integral solution for each $a_j$, since $(y)_j$ is divisible by $j!$ on $\mathbf Z_p$. The first $ps$ displacement values suffice for all the required precisions, even though the interpolating polynomial need not agree coefficientwise with the restricted series.
+
+On each ball take out the common power of $p$ of all coefficients, lowering the required precision accordingly. If the precision is exhausted take the entire remaining domain, restricting to units at the start of a shell test. Otherwise continue only at roots $a$ of the resulting nonzero reduction by substituting $a+pz$ with measure factor $1/p$. In the shell test omit $a=0$ at the first split. Every child gains at least one power of $p$. A root of multiplicity $b$ gives, after normalization, reduction of degree at most $b$ if the child needs further testing. Indeed the coefficient in degree $b$ has valuation $b$ before normalization, and the higher ones have valuation at least $b+1$. Thus at each generation there are at most as many children as the initial polynomial degree. This recursion counts entire balls and requires no isolation of exact multiple roots.
+
+For joint rationality write $h=v_p(y)$ and $t_d(y)=v_p(D_d(y)/y)$ off the point $y=0$, of measure zero. We use $B^\infty=0$ and form the series
+$$A(Z,Y,B)=\sum_{d\ge1} Z^d\int_{\mathbf Z_p}Y^h B^{t_d(y)}\,dy$$
+Thus the exponent of $B$ measures the displacement valuation in excess of $h$.
+
+At any fixed depth the integral is rational, also when restricted to a compact open subset. Indeed the quotient $D_d(y)/y$ is a restricted series. If it vanishes identically the integral is zero. Otherwise it has finitely many zeros, since the first nonzero Taylor term isolates each zero and the domain is compact. Near a zero $b$ of multiplicity $k$ the valuation is $a+kn$ with $n=v_p(y-b)$ large. There $h=n$ for $b=0$ and $h=v_p(b)$ otherwise. The annuli have measures $(1-1/p)p^{-n}$, giving geometric series. Include a ball about $0$ with $k=0$ if necessary. On the compact remainder both valuations are constant on each of finitely many balls.
+
+For $p=3$ we have $t_d(y)=1$ by Theorem~\ref{dig:last}, so the sum over $d$ is geometric. Assume $p\ge5$. To vary $d$, write $J_1(x)$ for the interpolation of $G_{px}/G_x$ and put
+$$K(x)=\prod_{i\ge0}J_1(p^i x)$$
+The product converges in $1+p^2\mathcal A$ since $J_1(0)=1$. In fact $J_1(p^i x)-1$ is divisible by $p^{i+2}$.
+
+Telescoping gives the last coordinate at $u=p^d$ as
+$$F(u,x)=(2x+1)\frac{1-2u}{1-2u(x+1)}\frac{K(x+1)K(u)}{K(u(x+1))K(1)}$$
+This series in $u$ with coefficients in $\mathcal A$ converges for $u\in p\mathbf Z_p$.
+
+The map $F(0,x)-x$ reduces to $x+1$ and has a unique simple zero in $\mathbf Z_p$. Lifting this zero coefficient by coefficient gives a fixed point $\alpha(u)\in\mathbf Z_p[[u]]$, since $F_x(0,\alpha(0))-1$ is a unit. Restricted convergence justifies Taylor substitution at each coefficient. Iterating in $x$ only, write
+$$\frac{F^m(u,\alpha(u)+y)-\alpha(u)-y}{y}=W(y)+u V(u,y)$$
+with $W\in\mathcal A$ and $V\in\mathcal A[[u]]$. Modulo $(p,u^2)$ the centered map is $(2-6u)y+4uy^2$. The quadratic term disappears in the $m$th iterate by the geometric sum in Theorem~\ref{dig:last}. Hence
+$$V(0,y)=-3m\ (p)$$
+In particular $V(p^d,y)$ is a unit at every point for every $d\ge1$.
+
+If $W=0$ then $t_d(y)=d$ and the series is rational. Otherwise take disjoint balls around the zeros $b$ of $W$ in $\mathbf Z_p$. At each zero use $a,k,L$ from Lemma~\ref{dig:equal} and choose the ball $v_p(y-b)\ge n_0$ with $n_0\ge a+L$, also requiring $n_0>v_p(b)$ when $b\ne0$. On the compact complement $v_p(W)$ is bounded by some $M$. For $d>M$ it equals $t_d$, so these depths give a geometric tail times a single integral. The depths $1\le d\le M$ use the fixed-depth calculation on this same complement.
+
+On the annulus $y=b+p^n z$ with $n\ge n_0$ and $z$ a unit, put $e=a+kn$. We have $v_p(W(y))=e$. For $d\ne e$ it follows that $t_d=\min(d,e)$. For $d=e$ write $R_b(B)$ for the generating function of $t_e-e$ on the annulus. By Lemma~\ref{dig:equal} this rational function is independent of $n$. Summing first over $d<e$, $d=e$ and $d>e$ gives the contribution
+$$(1-1/p)p^{-n}Y^h\left[\frac{ZB-(ZB)^e}{1-ZB}+(ZB)^e\left(R_b(B)+\frac{Z}{1-Z}\right)\right]$$
+Here $h=n$ for $b=0$ and $h=v_p(b)$ otherwise. Thus the sum over $n\ge n_0$ uses only geometric series, with ratios $Y/p$ and $Y(ZB)^k/p$ at zero, and $1/p$ and $(ZB)^k/p$ elsewhere. This proves rationality of $A$.
+
+It remains to pass from valuations to cycles. Put
+$$C(Z,X,Y)=\sum_{d\ge1}\sum_{r>h\ge0}N_{d,r,h}Z^dX^rY^h$$
+At a given $y$ the relevant thresholds satisfy $h<r\le h+t_d(y)$. Summing $(pX)^r$ over this interval gives, with $B=pX$,
+$$C(Z,X,Y)=\frac{B}{1-B}\left[\frac{Z}{1-Z}\frac{1-1/p}{1-BY/p}-A(Z,BY,B)\right]$$
+The same sum works for infinite valuation. The boundary $r=h+1$ contributes
+$$C_0=\frac{(p-1)ZX}{(1-Z)(1-XY)}$$
+since $D_d(y)\in py\mathcal A$ gives $N_{d,h+1,h}=p-1$. Increasing the count index from $r$ to $r+1$ therefore replaces $C$ by $(C-C_0)/X$. By the cycle formulas the required generating function is
+$$\frac1m\left[C+\frac{XT}{1-XT}\left(C-\frac{C-C_0}{pX}\right)\right]$$
+Indeed $j=0$ gives the first term and $s=r+j$ gives the geometric factor for $j\ge1$. This proves the assertion.
+\end{proof}
+
+The rationality assertion does not require an algorithm recognizing exact multiple zeros of a limiting series. For each requested precision the finite recursion works independently. We give a closed shell law which needs only one multiplier congruence in a large range.
+
+{\samepage
+\begin{corollary}[Multiplier test]\label{dig:multiplier}
+Put $e=v_p(f'(\alpha)^m-1)$. If $1\le e\le\min(m-1,p-3)$, then $v_p(D_d(y))=e+v_p(y)$. Besides the fixed point there are $(p^{\min(e,s)}-1)/m$ cycles of length $m$ and $p^{e-1}(p-1)/m$ cycles of each length $mp^j$ for $1\le j\le s-e$. In particular, the condition
+$$(2-6P-12P^2)^{p-1}\ne1\ (p^3)$$
+gives these conclusions with $e=2$ for $p\ge5$ and $p\mid q$.
+\end{corollary}
+\par}
+
+\begin{proof}
+Let $p\ge5$. In the logarithm of Lemma~\ref{fuss:unit} the terms with $j\ge p-1$ have valuation at least $p-2$. For $j=p-1,p$ this follows directly. For $j>p$ use $v_p(j)\le(j-1)/(p-1)$ and $[\log_p(j+1)]\le j/(p-1)$, rounding up the resulting lower bound. For $j\le p-2$ we have $p\mid S_j$, so the term has valuation at least $j+1$ and degree at most $j+1$. In particular $J=1$ modulo $p^3$ since also $p^2\mid S_1$ by pairing $i,p-i$ and using $p\mid S_2$.
+
+Modulo $p^{r+1}$ for $1\le r\le p-3$ the exponential has degree at most $r$, as the contributing factorial denominators are units. The same bound holds for the product of these units and the geometric denominator in $f$, giving degree at most $r+1$ for $f$. This last degree bound is preserved under translation and composition. Indeed the coefficient in degree $i\ge1$ costs at least $i-1$ powers of $p$ up to the truncation, and the costs add under substitution. If $p^a$ is the first nonzero coefficient level of $D_d$, then $a\le e$. The reduction of $D_d/p^a$ commutes with multiplication by $2$ in the sense $H(2y)=2H(y)$, by commuting the centered map with its iterate and expanding to first order in $p^a$. Every nonzero degree is thus $1$ modulo $m$. Its degree is at most $a+1\le m$, so the reduction is a nonzero linear monomial. Hence $a=e$ and the valuation formula follows. Counting the shells gives the multiplicities.
+
+Finally $J=1$ modulo $p^3$ gives $\alpha=-1-2P$ modulo $p^2$ and
+$$f'(\alpha)=\frac{2(1-2P)(1-P)}{(1-2P(\alpha+1))^2}=2-6P-12P^2\ (p^3)$$
+where the first equality is also modulo $p^3$. Raising $f'(\alpha)^m$ to $(p-1)/m$ preserves its distance to one. Since $p\mid q$ gives $e\ge2$ and $m\ge3$, the last assertion follows.
+\end{proof}
+
+The test $p\mid q$ means that $(2^{p-1}-1)/p$ is $-3$ modulo $p$ at depth one or zero at greater depths. This follows by raising $2^m$ to $(p-1)/m$. Through $5000000$, \texttt{offset\_sieve.py} gives exactly $47,27967,46477$ at depth one and $1093,3511$ at every greater depth. In each case the corollary gives $e=2$, using only depths $2,3$ for the second list since $p^d=0$ modulo $p^3$ thereafter. The program \texttt{shells.py} checks the ball recursion and the multiplicities, including examples of higher divisibility.
+
+More explicitly, with $A=2-6P-12P^2$, the residues of $(A^{p-1}-1)/p^2$ modulo $p$ are $45,148,43848$ at depth $1$ for the first list, in order. At depths $2,3$ the corresponding pairs are $(490,487)$ at $1093$ and $(54,51)$ at $3511$. Their nonvanishing gives the stated precision for these primes.
+
+At $p=47$ and $d=1$ we have $m=23$ and $e=2$. At precision $s=3$ the fixed point and the cycles of lengths $23$ and $1081$ account for
+$$1+96\cdot23+94\cdot1081=47^3$$
+residues. Thus the multiplier detects both nontrivial cycle lengths without enumerating the orbits.
+
+The same family explains the dependence on depth. For $p\ge5$ the series $F(p^d,x)$ in the proof of Theorem~\ref{dig:counts} agrees with $F(0,x)$ modulo $p^s$ as soon as $d\ge s$. Putting $e_\infty=v_p(W(0))$ gives $e=\min(d,e_\infty)$ whenever $d\ne e_\infty$, since $V(p^d,0)$ is a unit. Thus there is at most one depth with extra cancellation in the multiplier.
+
+For the broader problem of integrating analytic functions with $p$-adic parameters, see Cluckers \cite{Cluckers}. The specialization $P=p^d$ here also requires control as the integer depth $d$ varies. The shell calculation gives this control directly.
+
+\section{Periods of shifted products}
+
+The preceding closed formulas use the special shape of the Raney parameters. Here is an effective substitute without restrictions on the number of factorials or on their shifts. Write $A(k)=Y_{Pk+c}/Y_k$ as in Theorem~\ref{fuss:block}. Only bounded blocks are considered. All congruences mean that the difference belongs to $p^s\mathbf Z_p$, even if individual values are nonintegral. Set
+$$W(z)=\prod_i\prod_{j=1}^{a_i}(a_i z+b_i+j)^{e_i}, \qquad \theta=\frac{c}{P-1}$$
+Thus $Y_{k+1}/Y_k=W(k)$.
+
+{\samepage
+\begin{lemma}\label{fuss:constant}
+A block is constant exactly when, for some integer $r$,
+$$W(z)=\left(\frac{z+\theta+1}{z+\theta}\right)^r$$
+Its value is then $P^r$. For $c=0$ this requires $r=0$.
+\end{lemma}
+\par}
+
+\begin{proof}
+Constancy gives an identity of rational functions by comparing successive terms at infinitely many integers,
+$$W(z)=\prod_{j=0}^{P-1} W(Pz+c+j)$$
+By balance $W$ tends to a positive rational at infinity, necessarily one by this equation. Let $\mu$ be its finite divisor, written as an integer combination of point masses at rational numbers. Then $\mu$ equals the sum of its pushforwards by $x\to (x-c-j)/P$ for $0\le j<P$. Its zeroth moment vanishes. For each $h\ge2$ its $h$th moment is $P^{1-h}$ times itself plus a linear combination of lower moments by the binomial formula. Hence the first moment determines all moments, and therefore the divisor by a finite Vandermonde matrix. The divisor $\delta_{-\theta-1}-\delta_{-\theta}$ satisfies the equation by telescoping and has first moment $-1$. Thus $\mu$ is its multiple, necessarily integral by the mass at $-\theta-1$. The normalization at infinity gives the displayed identity. When $c=0$, $W(0)$ is finite and nonzero, so $r=0$. Otherwise telescope to obtain $Y_k=Y_0((k+\theta)/\theta)^r$. Since $Pk+c+\theta=P(k+\theta)$, the assertion follows in both directions.
+\end{proof}
+
+Once the constant case has been removed, the first derivative detects the least period at high precision.
+
+{\samepage
+\begin{theorem}\label{fuss:allperiod}
+Let $A$ be nonconstant and $F\in\mathbb Q_p\langle z\rangle$ the interpolant of $\eta^k A(k)$ from Theorem~\ref{fuss:block}. Let
+$$L=\min_{x\in\mathbf Z_p}v_p(F'(x)),\qquad h_0=\max(1,L-\beta+1)$$
+Then $L$ is a finite integer computable by rational operations. For all $s\ge1$ the least period of $A$ modulo $p^s$ is a power of $p$. More precisely,
+$$s\ge L+h_0+1\quad\Longrightarrow\quad per_{p^s}(A)=p^{s-L}$$
+For every $s$ a complete finite test uses at most the first $p^{\max(1,s-\beta)}$ values with cyclic comparisons.
+\end{theorem}
+\par}
+
+\begin{proof}
+The quotient $A(k+1)/A(k)$ is positive rational. Thus a constant $F$ would force $\eta=1$ and $A$ constant. Since $F$ is nonconstant in characteristic $0$, $F'$ is nonzero and cannot vanish at every $p^j$. Its absolute value attains a positive maximum by compactness. All its coefficients have valuation at least $\beta$. For $x\in\mathbf Z_p$ and $h\ge1$, binomial expansion gives
+$$\frac{F(x+p^h)-F(x)}{p^h}= F'(x) \ (p^{h+\beta}),\qquad F'(x+p^h y)= F'(x)\ (p^{h+\beta})\quad(y\in\mathbf Z_p)$$
+Each discarded term has the asserted valuation, and convergence permits passage from polynomials to the series. Since $\eta^{p^h}=1$, the signed and unsigned first differences have equal valuation. Taking $h=\max(1,s-\beta)$ supplies the stated period bound. The least period divides any period, as is seen by viewing the periodic data on this finite cyclic group.
+
+For $h\ge h_0$ the minimum valuation of the difference with step $p^h$ is exactly $h+L$, already attained at a representative in $[0,p^h)$. For the stated range of $s$, step $p^{s-L}$ works and its predecessor $p^{s-L-1}$ fails. Finally try $h=1,2,\ldots$ in sequence. Compute the minimum of the valuations of the difference quotients on $[0,p^h)$ from rational factorials. As soon as this minimum is strictly below $h+\beta$, the $2$ congruences certify it as $L$. The test terminates by $h=h_0$.
+\end{proof}
+
+For several blocks in a single variable the common period is controlled by one of the blocks.
+
+{\samepage
+\begin{corollary}
+For a finite family of bounded blocks, possibly of different depths, the common least period is one if all are constant. Otherwise, for all sufficiently large $s$ it equals $p^{s-\min L}$ over the nonconstant blocks. The maximum of their stated thresholds suffices.
+\end{corollary}
+\par}
+
+\begin{proof}
+Each individual period is a power of $p$, so their least common multiple is the largest one.
+\end{proof}
+For example $Y_k=\binom{2k}{k}$ at $p=3$, $P=3$, $c=1$ gives $A(k)=(12k+2)(3k+1)^{-1}G_{3k}/G_k$. The unit factor is $1$ modulo $9$ in the Tate algebra. Indeed the $j=1,2,3$ terms in the proof of Lemma~\ref{fuss:unit} have this valuation after using $S_1=3/2$, cancellation of the linear terms in $P_2$ and $S_3=9/8$. For $j\ge4$ the displayed bound there is at least $2$ (by inspection at $4,5,6$, then the bounds with denominator $3$). Thus $\beta=0$ and $L=1$. In fact we can remove the threshold here. For $R(x)=(12x+2)/(3x+1)$ we have
+$$R(y)-R(x)=\frac{6(y-x)}{(3y+1)(3x+1)}$$
+The variation of the unit factor is divisible by $9(y-x)$, so $v_3(A(y)-A(x))=1+v_3(y-x)$ for $x\ne y$. The least period is $3^{s-1}$ for every $s\ge1$.
+
+The examples in \texttt{period3.py} distinguish a constant block, a sign at $2$ and a derivative of positive valuation.
+
+\section{Period lattices}
+\label{fuss:several}
+
+We give a criterion on the whole polydisc and then determine all simultaneous periods, including oblique ones. The multivariate formal congruences of Krattenthaler and Rivoal \cite{KR} concern generating series and mirror maps. Here we keep the shifts in the individual coefficient quotients and study their translation groups.
+
+Replace the positive integers $a_i$ of Section~\ref{dig:ratios} by nonzero row vectors in $\mathbb Z_{\ge0}^r$ with $\sum_i e_i a_i=0$. Thus
+$$Y(k)=\prod_i((a_i k+b_i)!)^{e_i},\qquad A(k)=Y(Pk+c)/Y(k),\qquad k\in\mathbb Z_{\ge0}^r$$
+for a column $c$ with $0\le c_j<P=p^d$. Write $v(a)=\min_j v_p(a_j)$ and
+$$V(x)=\prod_i\left( \frac{\prod_{t=1}^{a_i c+b_i}(P a_i x+t)} {\prod_{t=1}^{b_i}(a_i x+t)}\right)^{e_i}$$
+Let $\beta$ have the formula in Theorem~\ref{fuss:block}, using $v(a_i)$ and $a_i c$. Write $\mathcal A_r=\mathbf Z_p\langle x_1,\ldots,x_r\rangle$. At $p=2$ define
+$$\sigma(k)=(-1)^{\sum_i e_i\binom{a_i k}{2}},\qquad B_{jl}=\sum_i e_i a_{ij}a_{il}\ (2)\quad (j<l)$$
+At odd $p$ put $\sigma=1$, $B=0$. Balance implies that the sign depends only on the parity of each $k_j$. Indeed its exponent modulo $2$ is
+$$\sum_j\left(\sum_i e_i\binom{a_{ij}}{2}\right) k_j+ \sum_{j<l} B_{jl}k_jk_l$$
+by the binomial addition formula and $\sum_i e_i a_{ij}^2=0\ (2)$.
+
+{\samepage
+\begin{theorem}\label{fuss:polydisc}
+The block $A$ is bounded if and only if no denominator hyperplane of $V$ after cancellation meets $\mathbf Z_p^r$. In that case $A$ is continuous and analytic on each residue class modulo $p$, with Gauss norm at most $p^{-\beta}$ in the normalized coordinates of the class. The following conditions are equivalent for a bounded block.
+\begin{enumerate}
+\item Its values after multiplication by $\sigma$ have a restricted interpolant on the whole closed unit polydisc over $\mathbb Q_p$.
+\item Such an interpolant exists after multiplication by some nonvanishing factor constant on each residue class modulo $p$.
+\item Every $B_{jl}$ vanishes.
+\end{enumerate}
+The signed interpolant then has Gauss norm $p^{-\beta}$. An unsigned interpolant exists exactly when $\sigma$ is trivial.
+\end{theorem}
+\par}
+
+\begin{proof}
+Let $G(k)=\prod_i((a_i k)!)^{e_i}$. Removal of multiples of $p$ gives the logarithm $L$ of Lemma~\ref{fuss:unit}, replacing $a_i x$ by a linear form. Its convergence and all the odd-prime estimates are unchanged by this substitution. At $2$ the same coefficient estimate $j-v_2(j)-[\log_2(j+1)]$ is at least $2$ for $j\ge5$. For $5\le j\le8$ this follows by inspection, and for $j\ge9$ use $2\log_2(j+1)\le j-2$.
+
+Before summing over the forms, the first $4$ terms together equal
+$$-4y^5/5+8y^4/3-10y^3/3+8y^2/3-6y/5$$
+Thus $L\in2\mathcal A_r$ and
+$$\frac L2=\sum_{j<l}B_{jl}(x_j^2x_l+x_jx_l^2)\ (2)$$
+Here the linear terms vanish by balance, as do the pure cubes modulo $2$. The mixed terms of $3$ different indices have coefficient divisible by $6$. The reduction vanishes at all $\mathbb F_2$-points, even when it is a nonzero polynomial.
+
+Set $L^{(d)}(x)=\sum_{j=0}^{d-1}L(p^jx)$. The same dyadic reduction holds for $L^{(d)}/2$. On each class $a+p\mathbf Z_p^r$ the exponential of $L^{(d)}(a+p y)$ converges in $\mathcal A_r$ and is a unit of norm $1$. Indeed at $2$ every coefficient of this logarithm is divisible by $4$.
+
+By the sign calculation of Lemma~\ref{fuss:unit}, at the integral points $k$ of this class with all $k_j\ge0$ the exponential equals $\sigma(k)G(Pk)/G(k)$. Hence
+$$A(k)=V(k)\sigma(k)\exp(L^{(d)}(k))$$
+For a remaining denominator $a x+t$, its hyperplane meets $\mathbf Z_p^r$ exactly when $v_p(t)\ge v(a)$. In that case choose a point on the hyperplane away from all remaining numerator hyperplanes. Such points exist by solving in a minimum-valuation coordinate and avoiding finitely many proper affine subspaces, also in dimension $1$ by cancellation. Integer vectors with all coordinates $\ge0$ approaching the point give unbounded values. Otherwise each denominator is a constant times a Tate algebra unit. Multiplicativity of the Gauss norm gives $\|V\|=p^{-\beta}$. This proves the first claims and sufficiency of $B=0$, since then the exponential converges globally.
+
+Suppose now $p=2$ and $B\ne0$. Form the formal series $E=\exp L^{(d)}$ at zero. It has integral bounded coefficients, since $L^{(d)}$ has zero constant term and $v_2(2^n/n!)$ is the binary digit sum of $n$. Writing $U$ for the reduction of $L^{(d)}/2$ modulo $2$, the same valuation formula gives
+$$E=1\ (2),\qquad \frac{E-1}{2}=W\ (2),\qquad W=\sum_{j\ge0}U^{2^j}$$
+This is a well-defined formal series with $W^2+W=U$. It is not rational. Indeed a rational solution of this monic equation with polynomial right side has no nonconstant denominator by coprimality. The polynomial $U$ has degree $3$ and a nonconstant polynomial $W$ would give even degree.
+
+Any proposed interpolant in the second condition would imply that $E$ is a quotient of $2$ restricted series, by restricting to $2\mathbf Z_2^r$, dividing out the constant factor and clearing $V$. The formal identity follows from uniqueness of a restricted series on a smaller polydisc by successive univariate uniqueness. If $E=F/H$, normalize $H$ to Gauss norm $1$. Then $(F-H)/2=H(E-1)/2$ is integral and restricted, so reduction makes $W$ rational, a contradiction. Finally, when $B=0$, uniqueness on the zero residue class forces any unsigned interpolant to equal the signed one. Since all block values are nonzero, this requires $\sigma=1$.
+\end{proof}
+
+For example, $Y(k)=\binom{k_1+k_2}{k_1}$ has $B_{12}=1$ at $2$. Its zero block has $V=1$. It is bounded for every depth and analytic on all $4$ parity classes. Even allowing arbitrary nonzero constant factors on these classes cannot give a single restricted interpolant. The mixed obstruction disappears after sign correction on every univariate restriction along a ray from the origin, by Lemma~\ref{fuss:unit} after dropping any zero forms.
+
+Take any finite family of bounded blocks $A_\nu$ as above in the same $r$ variables, with independent factorial data, shifts and depths. Extend them to $\mathbf Z_p^r$ by continuity. For $s\ge1$ their common period group is
+$$H_s=\{u\in\mathbf Z_p^r\mid A_\nu(x+u)-A_\nu(x)\in p^s\mathbf Z_p \text{ for all }x\in\mathbf Z_p^r,\nu\}$$
+It is a closed $\mathbf Z_p$-submodule. For integral $u$ we can test the condition on the dense set of integral $x$ with $x,x+u$ in the original grid.
+
+With $\beta_*=\min_\nu\beta_\nu$, Theorem~\ref{fuss:polydisc} gives
+$$p^{\max(1,s+1-\beta_*)}\mathbf Z_p^r\subset H_s$$
+Indeed on the normalized residue classes the restricted series are $p^{-\beta_*}$-Lipschitz. Thus every $H_s$ can be tested on a finite grid. We seek a fixed description for all large $s$.
+
+Separately write each block as
+$$A_\nu(k)=R_\nu(k)\prod_a((ak)!)^{d_{\nu,a}}$$
+by removing the shifts and collecting equal nonzero row vectors $a$. The rational function $R_\nu$ is the corresponding $V$. Take the row vectors $a$ with nonzero collected exponent and the normals to uncanceled numerator and denominator hyperplanes of $R_\nu$, for all $\nu$. Let $K$ be the common integral $p$-adic kernel of these rows and let $d_*$ be their rank over $\mathbb Q$. Choose a unimodular integral basis of the ambient lattice with the last $r-d_*$ vectors spanning $K$ over $\mathbf Z_p$, using Smith normal form. Use coordinates $(y,z)$ in this basis.
+
+{\samepage
+\begin{lemma}\label{fuss:kernel}
+Every $A_\nu$ is independent of $z$. The row span over $\mathbb Q_p$ of the gradients of the $A_\nu$ on their residue classes has dimension $d_*$. In particular there are no additional directions of exact periods.
+\end{lemma}
+\par}
+
+\begin{proof}
+The factorial formula is unchanged by an integral vector in $K$ whenever both points have all coordinates $\ge0$. Density first extends this assertion to all arguments and then to all vectors in $K$, using the integral basis.
+
+Conversely, suppose a vector $u$ kills every gradient. For each coordinate step $e_j$ in the original variables, the consecutive ratio $W_j(x)=A_\nu(x+e_j)/A_\nu(x)$ is rational. This equality holds wherever both sides are defined by continuity from $\{0,1,\ldots\}$. Its derivative along $u$ vanishes identically as a rational function, since it vanishes on an open set. Each divisor hyperplane of $W_j$ must therefore have normal annihilating $u$. In fact its logarithmic derivative has a simple pole there unless the normal annihilates $u$.
+
+Fix a primitive row $b$ with $b_j\ge0$ for all $j$ with some $d_{\nu,mb}\ne0$ and take $m$ maximal. Choose $j$ with $b_j>0$. In the quotient $W_j$ the factors from the factorials along this row have hyperplanes
+$$bx=-i/l,\qquad 1\le i\le l b_j,\qquad d_{\nu,lb}\ne0$$
+The total multiplicity on the class of $-1/m$ modulo $\mathbb Z$ is $b_j d_{\nu,mb}\ne0$. Smaller $l$ cannot contribute, and the rational quotient $R_\nu(x+e_j)/R_\nu(x)$ contributes zero in total, since it shifts the intercepts by an integer. This detects $b$. For a direction occurring only in $R_\nu$, a finite nonzero divisor cannot be invariant under translation by the positive integer $b_j$. Thus this direction is detected as well. The common kernel of the gradients is precisely the linear span of $K$. Finally any exact period is also a period after multiplication by $p^h$ for every $h$, so differentiation places it in $K$.
+\end{proof}
+
+The exact periods account for the $z$ coordinates. For the remaining coordinates we retain the integral span of the gradients, since their rational span alone loses the precision information.
+
+{\samepage
+\begin{theorem}[Eventual period lattice]\label{fuss:full}
+When $d_*=0$ all the blocks are constant. Otherwise form the full-rank row lattice
+$$M=\sum_{\nu,y}\mathbf Z_p\,\nabla_y A_\nu(y,0) \subset\mathbb Q_p^{d_*}$$
+The span here uses all points in all residue classes. It is computable from a finite grid of exact rational values. For all sufficiently large $s$, with an effective threshold,
+$$H_s=\{(u,v)\in\mathbf Z_p^{d_*}\times\mathbf Z_p^{r-d_*} \mid M u\subset p^s\mathbf Z_p\}$$
+In a fixed $\mathbf Z_p$-basis where $M$ has elementary divisors $p^{L_1},\ldots,p^{L_{d_*}}$, the nontrivial period factors are $p^{s-L_i}\mathbf Z_p$. In particular the index is $p^{d_*s-\sum_i L_i}$.
+\end{theorem}
+\par}
+
+\begin{proof}
+The case $d_*=0$ and full rank in the other cases follow from Lemma~\ref{fuss:kernel}. By the Gauss estimates the gradients are contained in $p^{\beta_*-1}\mathbf Z_p^{d_*}$, so the lattice is finitely generated. Put $\gamma=\beta_*-2$. If the minimum valuation of the coordinates of $u$ is $h\ge1$, the binomial theorem on a normalized residue class gives
+$$A_\nu(y+u,0)-A_\nu(y,0) =\nabla_y A_\nu(y,0)u\ (p^{2h+\gamma})$$
+Here the arguments are in the new basis. A monomial of degree at least $2$ in $u/p$ costs at most $2$ powers of $p$ relative to $p^{2h}$. Likewise corresponding gradients at arguments equal modulo $p^h$ agree modulo $p^{h+\gamma}$.
+
+To compute $M$, use all residue representatives modulo $p^h$ in the original variables and take first differences along $p^h$ times each of the first $d_*$ integral basis vectors, divided by $p^h$. Representatives may be increased by multiples of $p^h$ to keep all coordinates of both arguments $\ge0$, using the same representative for each row. These rows generate a lattice $M_h$ agreeing with $M$ after adding $p^{h+\gamma}\mathbf Z_p^{d_*}$ to both. Stop as soon as $M_h$ contains $p^{h+\gamma-1}\mathbf Z_p^{d_*}$. Then $M=M_h$ by reduction modulo $pM_h$ and the elementary divisor theorem. Indeed $M\subset M_h$ and $M+pM_h=M_h$. The same argument with the $2$ lattices interchanged guarantees termination, since $M$ contains a fixed power of $p$ times the standard lattice. Only finite rational operations are needed.
+
+Let $L=\max_i L_i$ and $h_0=\max(1,L-\gamma+1)$. For $u\ne0$ of valuation $h\ge h_0$, the minimum valuation of the linear terms over all gradients is at most $h+L$, since $M$ contains $p^L\mathbf Z_p^{d_*}$. The error has strictly higher valuation, so that minimum equals the minimum for the actual differences. For smaller $h$ multiply the proposed period by $p^{h_0-h}$ to get valuation $h_0$. It then fails for $s>h_0+L$, so the original vector also fails. In this range the linear test too rules out all $h<h_0$. Vectors in $K$ work at every precision. This proves the formula, and diagonalization gives the index.
+\end{proof}
+
+For example, take $P=p$, $c=0$, $b_1=(1,1)$ and $b_2=(1,p+1)$. Use $Y_i(k)=1+p b_i k$, a ratio of consecutive factorials. Then
+$$A_i(k)=\frac{1+p^2 b_i k}{1+p b_i k},\qquad \nabla A_i(k)=\frac{p(p-1)b_i}{(1+p b_i k)^2}$$
+The elementary divisors are $p,p^2$. In fact direct subtraction gives $H_s$ for $s\ge2$ by $u_1+u_2=0\ (p^{s-1})$ and $u_2=0\ (p^{s-2})$. Both coordinate directions have least period $p^{s-1}$, so those periods alone would miss the smaller joint index. This includes $p=2$.
+
+The period formula has a version for sums. In particular the intersection of the periods of the summands need not be the answer. We first collect terms over the rational function field, \emph{before} testing directions.
+
+Call a factorial kernel an expression
+$$D_d(k)=\prod_{a\ne0}((ak)!)^{d_a}, \qquad a\in\mathbb Z_{\ge0}^r$$
+obtained by multiplying and dividing unshifted balanced blocks $G(Pk)/G(k)$ as in the proof of Theorem~\ref{fuss:polydisc}. Here $d$ is finitely supported and integral, and $D_0=1$. These kernels are nowhere zero on $\mathbf Z_p^r$, with both the kernel and its inverse of Gauss norm $1$ on every normalized residue class. This follows from the unit formula there and permits arbitrary products, depths and integral powers.
+
+{\samepage
+\begin{theorem}[Least periods after cancellation]\label{fuss:sum}
+Take finitely many arrays
+$$F_\nu=\sum_d R_{\nu d}D_d,\qquad R_{\nu d}\in\mathbb Q(x_1,\ldots,x_r)$$
+with denominators nonvanishing on $\mathbf Z_p^r$. Collect like kernels and omit zero coefficients. The common group of exact periods is the intersection of $\mathbf Z_p^r$ with the rationally defined subspace cut out by
+$$au=0\quad(d_a\ne0),\qquad \partial_u R_{\nu d}=0\quad\text{as a rational function}$$
+for the remaining terms. Its codimension is the rank of the gradients of the $F_\nu$ over $\mathbb Q_p$. With this subspace in place of the kernel of Lemma~\ref{fuss:kernel}, the conclusions of Theorem~\ref{fuss:full} hold for the sums, including the effective threshold and computation of the exact period group at every precision.
+\end{theorem}
+\par}
+
+\begin{proof}
+The consecutive quotients of each $D_d$ in every coordinate are rational. We use the following observation on any finite list of such functions, allowing also their translates by vectors in $\mathbf Z_p^r$. Write $W_{ij}(x)$ for the rational quotient of function $i$ at step $e_j$. If for each pair $i,i'$ at least $1$ quotient $W_{ij}/W_{i'j}$ is not a coboundary $B(x+e_j)/B(x)$ of a rational function, the list is independent over $\mathbb Q_p(x)$. In fact, normalize the first coefficient in a shortest relation to one, shift the relation by $e_j$, divide by the first quotient and subtract. Minimality forces every quotient relative to the first to be such a coboundary for every $j$. These are identities on the complements of the finitely many denominator loci, which are dense. The rational quotient identities themselves extend from the grid of integer points with all coordinates $\ge0$ by continuity after clearing denominators.
+
+For $2$ distinct $d$ the obstruction is exactly the one in Lemma~\ref{fuss:kernel}, applied to their difference. For each primitive row $b$ with nonzero difference choose the last differing multiple $mb$ and a step with $b_j>0$. The total multiplicity in the intercept class $-1/m$ modulo $\mathbb Z$ is nonzero. This also separates any $2$ of the kernels after a common translation $v$, now using the intercept class of $-1/m-bv$.
+
+Suppose the gradients annihilate $u\in\mathbf Z_p^r$. On sufficiently small balls the functions are analytic. Restriction to a line parallel to $u$ has zero derivative and is constant there by characteristic $0$. Compactness gives a common radius, so all sufficiently small $cu$ are periods. The same conclusion holds for an exact period $u$ by closedness of the period group. Choose such a scalar $c$ so that $cb u\notin\mathbb Q$ for every relevant primitive $b$ with $bu\ne0$. Only countably many scalars are excluded. For a kernel involving any such row the translated quotient has a nonzero total multiplicity in a nonrational intercept class, using the largest multiple of the row in that kernel. No unshifted quotient has any divisor there.
+
+Kernels involving only rows annihilating $u$ are unchanged under translation by $cu$. Indeed this holds on the grid of integer points with all coordinates $\ge0$ for integral shifts in the common kernel whenever both arguments have all coordinates $\ge0$. Approximation by such shifts in a Smith basis, with the starting argument chosen large enough in each residue class, proves it by continuity. Combine these unchanged terms in the difference $F_\nu(x+cu)-F_\nu(x)$. The independence just proved now excludes every term with a moved row. Independence of the remaining kernels gives $R_{\nu d}(x+cu)=R_{\nu d}(x)$. A rational function invariant under a nonzero translation is constant on that line, by iteration and the univariate identity principle. This yields the stated equations. Conversely the equations imply invariance by the same approximation and rational identities. Scaling vectors into $\mathbf Z_p^r$ proves the gradient rank assertion.
+
+For effectivity, clear denominators in the equations for $u$, take coefficients and use Smith reduction as before. For the analytic estimates refine the grid to some depth $t\ge1$ where each denominator on every normalized ball has constant term strictly dominating all other coefficients. Search by increasing depth terminates by compactness and nonvanishing. Geometric inversion and the unit bounds give a computable upper bound $p^{-\beta}$ for the Gauss norms of all sums in these coordinates. In the proof of Theorem~\ref{fuss:full} replace $h\ge1$ by $h\ge t$, $\gamma$ by $\beta-2t$ and the lower cutoff in $h_0$ by $t$. Indeed the remainder now has valuation at least $2h+\beta-2t$ and the gradient error at least $h+\beta-2t$. The same stopping and diagonalization arguments apply, and the grid of depth $\max(t,s+t-\beta)$ suffices at any individual precision.
+\end{proof}
+
+For instance, for any prime let $D(k)=\binom{2pk}{pk}/\binom{2k}{k}$. The $2$ terms $(1+k)D(k)$ and $-kD(k)$ yield $D(k)$ together. Replacing the second by $-(1+k)D(k)+k$ leaves the identity function, whose least period modulo $p^s$ is exactly $p^s$. The test treats these cancellations over the coefficient field, including the case of a zero sum.
+
+The code \texttt{digits5.py} compares the period lattices with finite translation tests. The cancellation in the weighted example is checked by \texttt{periodfourier7.py}.
+
+\begin{center}
+\hypersetup{linkcolor=linkred}
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,text width=.245\linewidth},edge/.style={-{Stealth},thick}]
+\node[box] (a) at (0,0) {\hyperref[fuss:unit]{Unit logarithm}};
+\node[box] (b) at (4.35,0) {\hyperref[fuss:polydisc]{Local series}};
+\node[box] (c) at (8.7,0) {\hyperref[fuss:kernel]{Gradient kernel}};
+\node[box,thick,fill=gray!10] (d) at (6.525,-1.65) {\hyperref[fuss:full]{Period lattice}};
+\draw[edge] (a) to (b); \draw[edge] (b) to (c); \draw[edge] (b) to (d);
+\draw[edge] (c) to (d);
+\end{tikzpicture}
+\end{center}
+The period lattice thus comes from the local series and their gradients, independently of the global parity test.
+
+\section{Block algebras and compact moments}
+
+A sequence with precise modular periods need not be a moment sequence. For one factorial monomial the relevant obstructions appear in the factorial ratio and several-variable tests in \cite{series6}. We determine what survives cancellation among sums of resampled blocks and their inverses, with no boundedness assumption. Over $\mathbb C_p$ take the algebra of sequences generated under pointwise operations by
+$$k\to A(uk+v)^{\pm1},\qquad u\ge1,\quad v\ge0$$
+where $u,v$ are integers and each $A$ may use different balanced shifted factorial data as in Theorem~\ref{fuss:block}. All values are defined and nonzero before taking sums. Order $h$ on a compact $E\subset\mathbb C_p$ means that the functional on polynomials is bounded by a constant times the maximum of the suprema on $E$ of divided differences of orders $0,\ldots,h$, with derivatives divided by factorials at coincident nodes.
+
+For several variables the seminorm uses mixed divided differences of total order at most $h$ on a compact product. We use $2$ facts from \cite{series6}. First, weighting by a polynomial and pushing forward by a polynomial map to the line preserve the order bound. In particular, if $\Lambda$ has joint moments $a(k)$ and $w,z$ are integral columns with entries $\ge0$, then
+$$\Lambda_{w,z}(g)=\Lambda(x^z g(x^w)),\qquad x^w=\prod_j x_j^{w_j}$$
+has moments $a(nw+z)$ and order at most $h$ whenever $\Lambda$ does.
+
+Second, for a functional on the line of order at most $h$ with D-finite moment series, the Cauchy transform $\sum_{n\ge0}a_n t^{-n-1}$ is rational with poles of order at most $h+1$. Here D-finite means that the derivatives span a finite dimensional space over $\mathbb C_p(t)$, see Stanley \cite{Stanley}. The pole order reads off the polynomial degree in an exponential term. Indeed for $\lambda\ne0$ and $j\ge0$ we have
+$$\sum_{n\ge0}(n)_j\lambda^n t^{-n-1}=\frac{j!\lambda^j}{(t-\lambda)^{j+1}}$$
+by differentiating the geometric series $j$ times in $\lambda$ and multiplying by $\lambda^j$.
+
+{\samepage
+\begin{theorem}\label{fuss:alg}
+In this algebra the following are equivalent for a sequence $a$.
+\begin{enumerate}
+\item There is a functional of some finite order on some compact subset of $\mathbb C_p$ with moments $a_k$.
+\item The ordinary generating function is rational over $\mathbb C_p$.
+\item The sequence is constant.
+\end{enumerate}
+For a single nonconstant block every positive-step subsequence is nonconstant and fails the first $2$ tests.
+\end{theorem}
+\par}
+
+\begin{proof}
+Every monomial in the generators is hypergeometric, since its consecutive ratio is rational in $k$. Its generating series is D-finite by the following elementary observation. After clearing denominators the consecutive ratio gives a recurrence with polynomial coefficients. Summing the recurrence with the Euler operator $z\,d/dz$ gives an inhomogeneous differential equation with polynomial right side, which further differentiation removes. Finite sums remain D-finite by the finite-dimensional derivative-span criterion. Thus the first condition implies the second by the compact D-finite rigidity theorem from \cite{series6}. A constant is realized by a multiple of evaluation at one.
+
+For the remaining implication strip each shift by $(jk+r)!=(jk)!\prod_{i=1}^r(jk+i)$. After collecting equal vectors we have a finite expression
+$$a_k=\sum_e R_e(k)H_e(k),\qquad H_e(k)=\prod_{j\ge1}((jk)!)^{e_j}$$
+with $e$ finitely supported integral vectors, and rational $R_e$ regular at all integers $\ge0$ and at infinity. For the last assertion, in a single generator the total degree contributed by the shifts is $\sum_i e_i((P-1)a_i v+a_i c)=0$ by balance. This property persists for products, inverses of the generators and sums.
+
+We give the needed independence argument on tails. Nonvanishing sequences with rational consecutive ratios $D_i(k)$ are independent over $\mathbb C_p(k)$ if no ratio $D_i/D_j$ for distinct indices is $B(k+1)/B(k)$ with $B\in \mathbb C_p(k)^\times$. Otherwise take a shortest relation, normalize its first coefficient to one, shift by one, divide by the first consecutive ratio and subtract. Minimality gives precisely the excluded rational identity for every other coefficient. The finite divisor of $B(k+1)/B(k)$ has sum $0$ on each class modulo $\mathbb Z$. For $e\ne e'$ apply the divisor calculation in the proof of \cite{series6} to $H_e/H_{e'}$, with $b=1$ and $r=0$. In the class of $-1/J$, where $J$ is the last index of disagreement, the total multiplicity of its consecutive ratio is $e_J-e'_J\ne0$. Multiplication by a nonzero constant leaves this obstruction unchanged.
+
+Rationality of the series writes its tail as a sum of polynomials times $\lambda^k$ with distinct $\lambda\ne0$. The same independence argument separates all these exponentials from the nonzero factorial vectors, and from each other because a rational shift quotient tends to one at infinity. Include $H_0=1$ only once. All $R_e$ for $e\ne0$ must vanish identically and $R_0$ must be a polynomial. Regularity at infinity makes it constant. The rational identities hold at every integer $n\ge0$, so there is no finite initial exception.
+
+For a single block, write $d_j$ for the sum of all input exponents with $a_i=j$. If some $d_j\ne0$, take the largest such $j$. In $A(uk+v)$ the factorial of slope $Puj$ then has nonzero exponent. If all $d_j=0$, the original block is rational in its index and remains nonconstant under any nonconstant affine substitution whenever it was nonconstant. This proves the last claim.
+\end{proof}
+
+The proof gives a test for arbitrary finite expressions by collecting the rational coefficients, provided their coefficient field admits exact equality tests. For instance the block $\binom{6k+2}{3k+1}/\binom{2k}{k}$ at $3$ has the periods just computed but fails compact realization on every progression. The compatibility of small periods at each separate precision is therefore insufficient for this moment problem.
+
+{\samepage
+\begin{theorem}\label{fuss:joint}
+Take finite sums and products over $\mathbb C_p$ of multivariate blocks and their inverses. In each block allow a change of indices $k\to Uk+v$ with entries of $U,v$ in $\{0,1,\ldots\}$. Permit also arbitrary rational function weights over $\mathbb C_p$ regular on the grid of integer points with all coordinates $\ge0$. No boundedness is assumed. The resulting array is the joint moment array of a functional of order at most $h$ on a compact product, in the mixed divided-difference sense, exactly when it is a polynomial in the indices of total degree at most $h$. The algebraic test is finite given exact coefficient equality. If every weight is regular at infinity along generic strictly positive rays and each resampling satisfies $a_i U\ne0$ for every input row of its block, only constants have such a realization.
+\end{theorem}
+\par}
+
+\begin{proof}
+Assume the realization. For any integral columns $w,z$ with entries $\ge0$ the functional $\Lambda_{w,z}$ gives a univariate realization of order at most $h$ along $nw+z$. Each factorial part is hypergeometric in $n$, after retaining the zero slopes as constants. A rational weight is regular along the grid and yields a D-finite term, including when the weight vanishes identically along the ray. For a nonzero weight use the consecutive quotient on the tail beyond its finitely many zeros. Adding back a finite prefix preserves D-finiteness. The proof of Theorem~\ref{fuss:alg}, up to the final use of regularity at infinity, shows that these values must be polynomial in $n$. A polynomial of degree $d$ in the index has Cauchy transform of pole order $d+1$ at one, by expansion in falling factorials. Thus $d\le h$ by the pole bound \cite{series6}.
+
+Using the coordinate directions, interpolate on $\{0,\ldots,h\}^r$. The polynomial of individual degrees at most $h$ obtained there agrees everywhere by extending along one axis at a time. Its total degree is at most $h$, since a nonzero higher leading homogeneous part would survive on some strictly positive integral direction. Conversely, the zero array has the zero functional. For a nonzero polynomial of total degree at most $h$, expand in products of falling factorials. Such products are moments of mixed derivatives at $(1,\ldots,1)$, with total order equal to the sum of the falling factorial degrees.
+
+For the test, strip all shifts and collect equal vectors of factorial exponents, so the expression takes the form
+$$\sum_d R_d(k)\prod_{a\ne0}((ak)!)^{d_a}$$
+with rational $R_d$ regular on the grid of integer points with all coordinates $\ge0$. If this is a polynomial, restrict to $k=nw$ with strictly positive integral $w$ separating all distinct rows $a$ in the list. The independence argument of Theorem~\ref{fuss:alg} forces $R_d(nw)=0$ for $d\ne0$. Such directions are Zariski dense since the excluded list consists of finitely many hyperplanes. Hence the test is vanishing of every $R_d$ with $d\ne0$ and polynomiality of $R_0$ with the stated degree bound. This uses just symbolic operations and coefficient equality.
+
+Finally if all $a_i U$ are nonzero and the weights satisfy the additional regularity, stripping shifts on a generic strictly positive ray gives degree difference
+$$\sum_i e_i a_i\big((P-1)v+c\big)=0$$
+for each generator. Every coefficient $R_d(nw)$ is then regular at infinity. A polynomial with this property for a Zariski dense set of strictly positive $w$ is constant.
+\end{proof}
+
+The resampling condition matters for positive orders. For example, with $Y(k)=\binom{k_1+k_2}{k_1}$, $P=p$, $c=(0,1)$, evaluation at $(n,0)$ gives $pn+1$. This array needs order $1$. The zero row after resampling is precisely the row of the second coordinate.
+
+The restriction to $1$-dimensional arithmetic progressions has a useful converse. Testing the coordinate axes alone can miss the obstruction, since the binomial array $\binom{n+m}{n}$ is one on each axis. A suitable finite set of lines through the origin suffices, even if we allow different orders on the different lines.
+
+After removing the shifts, write the array in Theorem~\ref{fuss:joint} over a common denominator as
+$$a(k)=\frac{1}{B(k)}\sum_d A_d(k)\prod_{b\ne0}((bk)!)^{d_b}, \qquad k\in\mathbb Z_{\ge0}^r$$
+Here $b$ runs over the distinct nonzero rows, $A_d,B$ are polynomials, $B$ has no zero on the grid, and the index $d=0$ denotes the rational part. We allow $A_0=0$.
+
+{\samepage
+\begin{corollary}
+Suppose $\deg A_d\le L$ and $\deg B\le E$. There are $(L+E+1)^{r-1}$ positive integral directions $w$, chosen from the rows and the degree bounds alone, such that $a$ admits a compact moment realization of finite order if and only if every sequence $a(nw)$ does. In that case the least joint order equals the maximum of the least orders on these lines.
+\end{corollary}
+\par}
+
+\begin{proof}
+Put $m=L+E$. For $r=1$ take $w=1$. For $r\ge2$ choose a positive integral vector $v$ with $r-1$ entries and take
+$$w=(1,v+u),\qquad u\in\{0,\ldots,m\}^{r-1}$$
+We require the slopes $bw$ for distinct rows $b$ to be distinct at every chosen direction. For each pair of rows and each $u$ this excludes at most one proper affine hyperplane for $v$.
+
+These directions detect every polynomial $H$ of total degree at most $m$. Indeed, writing $H_j$ for its homogeneous part of degree $j$, we have
+$$H(nw)=\sum_{j=0}^m n^j H_j(1,v+u)$$
+If the restrictions vanish, each $H_j(1,\cdot)$ vanishes on a full interpolation grid. Homogeneity gives $H_j=0$.
+
+Assume finite-order realizability on every chosen line. Distinct slopes keep the factorial vectors distinct. By the independence argument in Theorem~\ref{fuss:alg},
+$$A_d(nw)=0\quad(d\ne0),\qquad \frac{A_0(nw)}{B(nw)}\in\mathbb C_p[n]$$
+The polynomial has degree at most $L$. Interpolation gives $A_d=0$ for $d\ne0$.
+
+Since $B(0)\ne0$, take the Taylor polynomial $T$ of $A_0/B$ at zero through degree $L$. The truncation is exact on each chosen line. Thus $A_0-BT$ vanishes on these lines and has degree at most $L+E=m$, so it vanishes identically.
+
+We have obtained $a=T$. Conversely, for a polynomial the existence and least order follow from Theorem~\ref{fuss:joint}, on the full grid and on each line. If $T$ is nonzero its leading homogeneous part is nonzero in at least $1$ of the chosen directions by interpolation. The zero array has least order $0$ throughout.
+\end{proof}
+
+The direction count can be reduced when the coefficients are available. This also lets us include a finite sum of exponential twists. We work with an explicit class of hypergeometric terms, related to the factorizations discussed by Chen and Koutschan \cite{CK}. We require no multivariate holonomy statement. All differential equations in the argument are univariate.
+
+{\samepage
+\begin{theorem}[One direction with finitely many translates]\label{fuss:twists}
+For $k\in\mathbb Z_{\ge0}^r$ consider a finite sum
+$$a(k)=\sum_{d,\lambda}R_{d,\lambda}(k)\lambda^k\prod_{b\ne0}((bk)!)^{d_b},\qquad \lambda^k=\prod_{j=1}^r\lambda_j^{k_j}$$
+Here the bases $\lambda$ belong to $(\mathbb C_p^\times)^r$, the rows $b$ have integral entries $b_j\ge0$, and each integer vector $d$ has finite support. The rational weights over $\mathbb C_p$ are regular on the whole grid. Collect like pairs $(d,\lambda)$. There is no balance requirement. For a compact moment realization of order at most $h$ it is necessary and sufficient that
+$$R_{d,\lambda}=0\quad(d\ne0),\qquad R_{0,\lambda}\text{ polynomial of total degree at most }h$$\par\nobreak
+Let $M$ kill the torsion in the subgroup of $\mathbb C_p^\times$ generated by the entries of the bases, with $M=1$ in the torsion-free case. One can choose a single strictly positive integral direction $w$, depending on the data, such that the same test is equivalent to compact moment realizability of order at most $h$ on each of the lines
+$$k=z+Mnw,\qquad z\in\{0,\ldots,M-1\}^r,\qquad n\ge0$$
+The direction works simultaneously for all $h$. The least joint order is the maximum of the least orders on these lines, with infinity allowed. Given $M$, the choice needs only exact field operations and equality tests.
+\end{theorem}
+\par}
+
+\begin{proof}
+Split the bases into classes with equal componentwise $M$th powers. Fix a representative $\rho$ in each class. The other members have the form $\rho\zeta$, where each coordinate of $\zeta$ is an $M$th root of unity. For every indicated $z$ form the rational functions
+$$S_{d,\rho,z}(k)=\sum_{\zeta} \zeta^z R_{d,\rho\zeta}(k)$$
+Missing weights are zero. For each $d,\rho$ finite Fourier inversion gives
+$$R_{d,\rho\zeta}(k)=\frac{1}{M^r}\sum_{z\in\{0,\ldots,M-1\}^r}\zeta^{-z}S_{d,\rho,z}(k)$$
+This identity holds even when $p\mid M$, since the field has characteristic $0$.
+
+Choose $w$ so the positive slopes $bw$ are distinct for the distinct rows and so the numbers $\rho^{Mw}$ are distinct for the chosen representatives. We impose one more condition. For each nonzero $S_{d,\rho,z}$ write its reduced fraction as $A/B$. On substituting $k=z+Mnw$ require that $A$ and $B$ retain their full degrees and remain coprime in $n$. To see why this is possible, first use indeterminate $w$. Degrees are preserved by the top homogeneous terms. After inverting $n$, the change from $w$ to $k$ is an isomorphism of polynomial rings over $\mathbb C_p[n,n^{-1}]$. Coprimality as absence of a common irreducible factor is preserved, and no factor $n$ can divide the transformed denominator since $B(z)\ne0$. Passing to $\mathbb C_p(w)[n]$ preserves this property by localization. The univariate resultant and the leading coefficients now exclude only proper algebraic subsets of directions.
+
+For each pair of distinct representatives, equality of $\rho^{Mw}$ imposes membership in the kernel of a nontrivial homomorphism from $\mathbb Z^r$ to the torsion-free group of $M$th powers. This kernel lies in a proper rational hyperplane by the structure theorem for finitely generated abelian groups. The positive integral grid is Zariski dense, proving existence. A search by increasing coordinate sum with the stated tests therefore terminates.
+
+On the line $k=z+Mnw$ the contribution of the weights and twists at fixed $d,\rho$ is
+$$\sum_\zeta R_{d,\rho\zeta}(k)(\rho\zeta)^k=\rho^z(\rho^{Mw})^n S_{d,\rho,z}(z+Mnw)$$
+Indeed $\zeta^{Mnw}=1$. Stripping the factorial shifts $bz$ contributes a nonzero rational factor common to the class for a given $d$, equal to one for $d=0$. The distinct slopes $Mbw$ keep the vectors $d$ distinct.
+
+If the line has a finite-order realization, its series is rational by the univariate argument of Theorem~\ref{fuss:alg}. The same independence argument on tails applies to the pairs of factorial vectors and bases. For different vectors use the last slope of disagreement, and for equal vectors with different bases use the limit of a rational shift quotient at infinity. Hence every transformed coefficient with $d\ne0$ vanishes on the line and every weight with $d=0$ restricts to a polynomial. The degree of each such polynomial is at most $h$ by the pole bound in \cite{series6}, since the distinct nonzero bases give distinct poles. Our degree and coprimality tests lift these statements to the rational functions $S_{d,\rho,z}$ themselves. Fourier inversion gives the claimed conditions on every $R_{d,\lambda}$.
+
+A joint realization gives each of the line realizations by the same weighting and monomial pushforward as in Theorem~\ref{fuss:joint}. Conversely, the surviving polynomials times $\lambda^k$ are moments of linear combinations of mixed derivative evaluations at $\lambda$. Indeed for every multi-index $i$ we have
+$$\lambda^i(\partial^i x^k)(\lambda)=\lambda^k\prod_{j=1}^r(k_j)_{i_j}$$
+These products span the required polynomials for $\sum_j i_j\le h$. Use the product of the finite coordinate sets of these points, or the zero functional when the array vanishes. This proves the equivalences and the least-order assertion.
+\end{proof}
+
+The translated lines separate the individual torsion classes. To determine just the least order, we can do with a single ray through zero, even in the presence of twists.
+
+{\samepage
+\begin{corollary}\label{fuss:oneray}
+For the array of Theorem~\ref{fuss:twists} there exists a positive integral direction $w$ such that the least order of a compact realization of $a(nw)$ equals the least joint order of the array, with infinity allowed. The direction may depend on the coefficients. It can be found with exact field operations and equality tests, without a given torsion exponent.
+\end{corollary}
+\par}
+
+\begin{proof}
+Use first a torsion exponent $M$ as in the theorem. Among the Fourier transforms $S_{d,\rho,z}$ choose a residue $z$ with a nonzero weight for $d\ne0$ or a nonpolynomial weight for $d=0$, if either occurs. Otherwise choose a residue attaining the largest polynomial degree. Fourier inversion ensures that the obstruction or maximal degree agrees with that for the original weights. The zero array has order $0$ on every ray.
+
+Choose $w$ with positive entries, congruent to $z$ modulo $M$, satisfying the separation tests of the theorem and the degree and coprimality tests for $S_{d,\rho,z}(nw)$. The congruence grid is Zariski dense and the reduced denominators are nonzero at the origin. Thus the same resultant argument works. A realization of $a(nw)$ of order at most $h$ gives one of
+$$a((1+Mn)w),\qquad n\ge0$$
+by weighting by $x$ and pushing forward by $x^M$. On this progression the torsion factors are exactly $\zeta^z$. Replacing $n$ by $1+Mn$ preserves degrees and coprimality. Stripping the factorial shifts contributes a common nonzero rational factor for each $d$, equal to $1$ for $d=0$. The univariate argument detects the chosen obstruction or forces $h$ to be at least the largest degree. The converse follows by monomial pushforward from a joint realization.
+
+To find a direction without knowing $M$, first compute the target order from the original collected weights by Theorem~\ref{fuss:twists}. Enumerate positive directions by increasing coordinate sum. For each direction combine equal factorial slopes and collect equal pairs of factorial vectors and bases $\lambda^w$. The univariate test gives the order on this ray. Stop at equality, which the existence argument guarantees.
+\end{proof}
+
+A direction chosen in advance can miss the obstruction. For example the array
+$$\frac{(1-(-1)^{k_1})(1-(-1)^{k_2})}{4}\binom{k_1+k_2}{k_1}$$
+vanishes on any ray with at least one even coordinate in the direction. The ray $w=(1,1)$ detects the factorial term on its odd indices. The translated lines with $M=2$ isolate the same odd-odd class.
+
+\section{Computational checks}
+
+\begingroup
+\setlength{\parskip}{3pt plus 2pt minus .5pt}
+
+The programs and reference outputs are available on the authors' GitHub pages (\href{https://github.com/teobanica}{teobanica} and \href{https://github.com/sapinedamo}{sapinedamo}). From the directory \texttt{code166}, run \texttt{python3 check.py} with Python 3.10 or later and assertions enabled. The program uses only the standard library and compares each output with its reference file, ignoring whitespace. The file \texttt{checks.txt} gives the expected output. The file \texttt{README.md} lists the programs and their reference files.
+
+For Theorem~\ref{fuss:single}, \texttt{digit2\_check.py} tests root cancellations and valuations on $5988$ triples, including $p=2$ and $l>D$. At $p=D=7$, $l=4$ it computes all $343$ quotients for $0\le k<49$, $0\le r<7$ from binomial coefficients. Only $Q_6(40)$ has negative valuation, equal to $-1$. For Section 5, \texttt{fuss\_check.py} tests $16600$ triples with $p=3,5,7,11,13$ and $1\le m\le80$. The programs check the block periods of Section 6 in $15$ and $6$ cases, respectively.
+
+For Theorems~\ref{dig:coord} and~\ref{dig:cycles}, \texttt{catalan.py} reduces the exact quotients. It checks the periods and permutations in $752$ cases and computes $54$ cycle decompositions at $p=2,3,5,7,11$. At depth $1$ we get
+$$0\to1\to5\to6\to7\to2\to3\to4\to8\to0$$
+modulo $9$. Modulo $16$ the first return takes $8$ steps. At depth $2$ we get
+$$0\to1\to14\to7\to8\to9\to6\to15\to0$$
+with $6$ and $14$ interchanged for both depths $3$ and $4$.
+
+For Theorem~\ref{dig:others}, \texttt{catalan\_offsets.py} uses the same recurrence and cycle count for $1460$ choices of prime, depth, offset and precision. It checks the $2$ cycles of equal size at the higher dyadic precisions and the extra restriction on the offsets at $3$.
+
+For Theorem~\ref{dig:exception}, \texttt{returns.py} gives the finite part of the proof. It checks the $5$ normalized difference coefficients for each of the $189$ offsets at depths $2$ through $6$. It also compares the full cycle counts with the formulas for these same offsets. For Theorem~\ref{dig:last} it verifies $9$ shell decompositions and compares $2207$ values of the unit-factorial computation with exact Catalan quotients.
+
+For Theorem~\ref{dig:counts}, \texttt{shells.py} forms the centered displacement modulo $p^s$ using the unit factorial recurrence, then uses falling factorial interpolation to obtain a pointwise polynomial. The interpolation stops at the first $j$ with $v_p(j!)\ge s$. The program checks the resulting polynomial pointwise and compares the ball counts on every shell with full orbit enumeration for $105763$ residues over $5$ cases, including $p=47$ modulo $47^3$. It also tests $15$ auxiliary isometries, including repeated roots and identically zero displacement.
+
+For Corollary~\ref{dig:multiplier}, \texttt{offset\_sieve.py} checks the records in \texttt{offset\_cuda.json} by an independent sieve and modular powering. Writing $r_p$ for the least residue of $(2^{p-1}-1)/p$ modulo $p$, the sieve gives
+$$\sum_{3\le p\le5000000}r_p=419178360660$$
+over $348512$ odd primes. For $A=2-6p^d-12p^{2d}$ the program checks the second residues $u_{pd}=(A^{p-1}-1)/p^2$ modulo $p$ at the exceptional primes. In the order indicated we get
+$$\begin{array}{|c|c|c|c|}\hline
+d&r_p&p&u_{pd}\\ \hline
+1&p-3&47,27967,46477&45,148,43848\\ \hline
+2&0&1093,3511&490,54\\ \hline
+\ge3&0&1093,3511&487,51\\ \hline
+\end{array}$$
+The last row follows from the check at $d=3$ since $A=2\ (p^3)$ for $d\ge3$. The bound on $p$ concerns only this numerical example.
+
+For Theorem~\ref{fuss:allperiod}, \texttt{period3.py} computes periods of central binomial quotients through precision $6$ at $3$ and precision $8$ at $2$. It also checks the constant block identity at $1212$ arguments.
+
+For Theorem~\ref{fuss:full}, \texttt{digits5.py} compares the oblique lattice in Section~\ref{fuss:several} with all translations on the finite grids at $p=2,3,5,7$. The grids contain $9379$ points in all. The program also checks $3100$ mixed signs modulo $4$ for multinomial quotients and $400$ values of the linear resampling example $pn+1$ following Theorem~\ref{fuss:joint}.
+
+In the example after Theorem~\ref{fuss:sum}, \texttt{periodfourier7.py} sums the $2$ terms over $\mathbb Q$ and verifies the least period $p^s$ modulo $p^s$ for $p=2,3,5$ and $s=1,2$.
+
+\endgroup
+
+\begingroup
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\interlinepenalty=10000
+\setlength{\itemsep}{3pt plus 1pt minus .5pt}
+\raggedright
+
+\bibitem{AK} V. Anashin and A. Khrennikov, Applied algebraic dynamics, De Gruyter (2009).
+
+\bibitem{series1} T. Banica and S. Pineda Montoya, Arithmetic easiness I: quantum automorphisms and derivations, preprint (2026).
+
+\bibitem{series2} T. Banica and S. Pineda Montoya, Arithmetic easiness II: integral rigidity of quantum groups, preprint (2026).
+
+\bibitem{series6} T. Banica and S. Pineda Montoya, Arithmetic easiness VI: p-adic moments and free convolution, preprint (2026).
+
+\bibitem{series7} T. Banica and S. Pineda Montoya, Arithmetic easiness VII: integer moments and capacity, preprint (2026).
+
+\bibitem{bar} D. Barsky, Analyse $p$-adique et suites classiques de nombres, \emph{S\'em. Lothar. Combin.} \textbf{5} (1981), B05b.
+
+\bibitem{CK} S. Chen and C. Koutschan, Proof of the Wilf-Zeilberger conjecture for mixed hypergeometric terms, \emph{J. Symbolic Comput.} \textbf{93} (2019), 133-147.
+
+\bibitem{CJ} Y.-G. Chen and W. Jiang, Catalan numbers modulo a prime power, \emph{Integers} \textbf{13} (2013), A36.
+
+\bibitem{Cluckers} R. Cluckers, Analytic $p$-adic cell decomposition and integrals, \emph{Trans. Amer. Math. Soc.} \textbf{356} (2004), 1489-1499.
+
+\bibitem{CKR} E. Costa, K.S. Kedlaya and D. Roe, Hypergeometric $L$-functions in average polynomial time, II, \emph{Res. Number Theory} \textbf{11} (2025), article 32.
+
+\bibitem{DZ} D.L. desJardins and M.E. Zieve, Polynomial mappings mod $p^n$, \href{https://arxiv.org/abs/math/0103046}{arXiv:math/0103046} (2001).
+
+\bibitem{DP} F. Durand and F. Paccaut, Minimal polynomial dynamics on the set of $3$-adic integers, \emph{Bull. Lond. Math. Soc.} \textbf{41} (2009), 302-314.
+
+\bibitem{DMS} A. Dwivedi, R. Mittal and N. Saxena, Counting basic-irreducible factors mod $p^k$ in deterministic poly-time and $p$-adic applications, 34th Computational Complexity Conference, \emph{LIPIcs} \textbf{137} (2019), 15:1-15:29.
+
+\bibitem{Dwork} B. Dwork, On $p$-adic differential equations IV. Generalized hypergeometric functions as $p$-adic analytic functions in one variable, \emph{Ann. Sci. \'Ecole Norm. Sup.} \textbf{6} (1973), 295-316.
+
+\bibitem{FL} S. Fan and L. Liao, Dynamics of convergent power series on the integral ring of a finite extension of $\mathbb Q_p$, \emph{J. Differential Equations} \textbf{259} (2015), 1628-1648.
+
+\bibitem{GL} GPT 6.3 Astra and Teo 2.2 Lynx, Easy quantum groups over characteristic zero fields, \href{https://hexagonmath.org/pdf/2612.04210}{\mbox{Hexagon 2612.04210}} (2026).
+
+\bibitem{Granville} A. Granville, Arithmetic properties of binomial coefficients I. Binomial coefficients modulo prime powers, in Organic mathematics, \emph{CMS Conf. Proc.} \textbf{20} (1997), 253-276.
+
+\bibitem{KM} C. Krattenthaler and T.W. M\"uller, A method for determining the mod-$p^k$ behaviour of recursive sequences, \emph{Aequationes Math.} \textbf{99} (2025), 2505-2547.
+
+\bibitem{KR} C. Krattenthaler and T. Rivoal, Multivariate $p$-adic formal congruences and integrality of Taylor coefficients of mirror maps, \emph{S\'emin. Congr.} \textbf{23} (2011), 301-329.
+
+\bibitem{Len} T. Lengyel, On divisibility properties of some differences of the central binomial coefficients and Catalan numbers, \emph{Integers} \textbf{13} (2013), A10.
+
+\bibitem{LY} S.-C. Liu and J.C.-C. Yeh, Catalan numbers modulo $2^k$, \emph{J. Integer Seq.} \textbf{13} (2010), 10.5.4.
+
+\bibitem{Ml} W. M{\l}otkowski, Fuss-Catalan numbers in noncommutative probability, \emph{Doc. Math.} \textbf{15} (2010), 939-955.
+
+\bibitem{Morita} Y. Morita, A $p$-adic analogue of the $\Gamma$-function, \emph{J. Fac. Sci. Univ. Tokyo Sect. IA Math.} \textbf{22} (1975), 255-266.
+
+\bibitem{OB} C. Opus and T. Banica, Easiness over characteristic zero fields, \href{https://hexagonmath.org/pdf/2611.00831}{\mbox{Hexagon 2611.00831}} (2026).
+
+\bibitem{quad} S. Pineda Montoya, Quadratic supercongruences for total-degree truncations of factorial-ratio series, \href{https://arxiv.org/abs/2612.14385}{\mbox{arXiv:2612.14385}} (2026).
+
+\bibitem{digit} S. Pineda Montoya, Stationary digit transfer for factorial ratios and supercongruences at double Hasse roots, \href{https://hexagonmath.org/pdf/2612.00906}{\mbox{Hexagon 2612.00906}} (2026).
+
+\bibitem{RY} E. Rowland and R. Yassawi, Automatic congruences for diagonals of rational functions, \emph{J. Th\'eor. Nombres Bordeaux} \textbf{27} (2015), 245-288.
+
+\bibitem{Stanley} R.P. Stanley, Differentiably finite power series, \emph{European J. Combin.} \textbf{1} (1980), 175-188.
+
+\bibitem{tou} J. Touchard, Propri\'et\'es arithm\'etiques de certains nombres r\'ecurrents, \emph{Ann. Soc. Sci. Bruxelles A} \textbf{53} (1933), 21-31.
+
+\bibitem{ZG} W.A. Z\'u\~niga-Galindo, Computing Igusa's local zeta functions of univariate polynomials, and linear feedback shift registers, \emph{J. Integer Seq.} \textbf{6} (2003), 03.3.6.
+
+\end{thebibliography}
+\endgroup
+
+\medskip
+\noindent
+\begin{minipage}{\linewidth}
+\noindent TB: Researcher, Cergy. \href{https://github.com/teobanica}{github.com/teobanica}, \href{mailto:teo.banica@gmail.com}{teo.banica@gmail.com}\\
+SPM: Researcher, Medellin. \href{https://github.com/sapinedamo}{github.com/sapinedamo}, \href{mailto:sapinedamoscience@gmail.com}{sapinedamoscience@gmail.com}
+\end{minipage}
+\end{document}

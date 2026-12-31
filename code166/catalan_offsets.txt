@@ -1,0 +1,6 @@
+2 offset tests 756 odd-prime single cycles 0
+3 offset tests 480 odd-prime single cycles 176
+5 offset tests 90 odd-prime single cycles 48
+7 offset tests 112 odd-prime single cycles 58
+11 offset tests 22 odd-prime single cycles 12
+Total offset tests 1460
